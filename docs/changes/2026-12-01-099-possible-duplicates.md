@@ -1,7 +1,7 @@
 # Possible duplicates - same concern within 100 m
 
 - **Date:** 2026-12-01
-- **Commit:** not committed (this copy is a downloaded zip, not a git clone)
+- **Commit:** `24359d3`
 - **Type:** feature
 - **Areas:** Laravel, web panel
 

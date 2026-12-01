@@ -1,7 +1,7 @@
 # App - no invented pins or coordinates, pin and barangay text fixed
 
 - **Date:** 2026-12-01
-- **Commit:** not committed (this copy is a downloaded zip, not a git clone)
+- **Commit:** `24359d3`
 - **Type:** fix
 - **Areas:** Flutter
 

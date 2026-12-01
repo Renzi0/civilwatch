@@ -1,7 +1,7 @@
 # After photo upload, and assignment notes that were silently lost
 
 - **Date:** 2026-12-01
-- **Commit:** not committed (this copy is a downloaded zip, not a git clone)
+- **Commit:** `24359d3`
 - **Type:** feature + fix
 - **Areas:** Laravel, web panel
 

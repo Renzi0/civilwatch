@@ -1,7 +1,7 @@
 # Flutter - compiled at last, times shown 8 hours early, failing smoke test, stale lock and plugin lists
 
 - **Date:** 2026-12-01
-- **Commit:** not committed (this copy is a downloaded zip, not a git clone)
+- **Commit:** `24359d3`
 - **Type:** fix
 - **Areas:** Flutter
 

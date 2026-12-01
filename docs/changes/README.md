@@ -98,17 +98,17 @@ automatically after each change.
 | 086 | 2026-11-17 | `45c0389` | [Notification badge - shows the count, hides at zero, clears once the bell is opened](2026-11-17-086-notification-badge.md) |
 | 087 | 2026-11-17 | `8a39eb4` | [Dark mode on the CEO/CENRO office pages - pastel tiles, office colours by role, white text on office fills](2026-11-17-087-office-pages-dark-mode.md) |
 | 088 | 2026-11-17 | `6e2cab7` | [CEO/CENRO dark mode verified on all 16 office pages - green action buttons and grey pill fixed](2026-11-17-088-office-dark-mode-verified.md) |
-| 089 | 2026-12-01 | not committed | [Daily analytics dashboard - total reports, total users, reports per day, most frequent report each day](2026-12-01-089-daily-analytics-dashboard.md) |
-| 090 | 2026-12-01 | not committed | [Panel fixes - fake photos and pins, dead search box, hidden rows, sideways scrolling](2026-12-01-090-panel-fixes-photos-search-paging.md) |
-| 091 | 2026-12-01 | not committed | [Flutter - compiled at last, times shown 8 hours early, failing smoke test, stale lock and plugin lists](2026-12-01-091-flutter-compiled-local-times.md) |
-| 092 | 2026-12-01 | not committed | [Settings page, system logs and own account - built for real](2026-12-01-092-settings-logs-profile.md) |
-| 093 | 2026-12-01 | not committed | [After photo upload, and assignment notes that were silently lost](2026-12-01-093-after-photo-and-assignment-notes.md) |
-| 094 | 2026-12-01 | not committed | [Edit user and three-dot menu, report export, one date format everywhere](2026-12-01-094-edit-user-export-formats.md) |
-| 095 | 2026-12-01 | not committed | [App - no invented pins or coordinates, pin and barangay text fixed](2026-12-01-095-app-no-invented-locations.md) |
-| 096 | 2026-12-01 | not committed | [Only two report categories - the unused "Others" category removed](2026-12-01-096-two-report-categories-only.md) |
-| 097 | 2026-12-01 | not committed | [Announcements page in the admin panel](2026-12-01-097-announcements-page.md) |
-| 098 | 2026-12-01 | not committed | [Overdue reports - target days, badges, office performance](2026-12-01-098-overdue-reports.md) |
-| 099 | 2026-12-01 | not committed | [Possible duplicates - same concern within 100 m](2026-12-01-099-possible-duplicates.md) |
-| 100 | 2026-12-01 | not committed | [Printable summary report (print / save as PDF)](2026-12-01-100-printable-summary-report.md) |
-| 101 | 2026-12-01 | not committed | [Assign form opens by itself after approving](2026-12-01-101-assign-form-opens-after-approve.md) |
-| 102 | 2026-12-01 | not committed | [Assign Office tip no longer mentions "Others"](2026-12-01-102-assign-tip-without-others.md) |
+| 089 | 2026-12-01 | `24359d3` | [Daily analytics dashboard - total reports, total users, reports per day, most frequent report each day](2026-12-01-089-daily-analytics-dashboard.md) |
+| 090 | 2026-12-01 | `24359d3` | [Panel fixes - fake photos and pins, dead search box, hidden rows, sideways scrolling](2026-12-01-090-panel-fixes-photos-search-paging.md) |
+| 091 | 2026-12-01 | `24359d3` | [Flutter - compiled at last, times shown 8 hours early, failing smoke test, stale lock and plugin lists](2026-12-01-091-flutter-compiled-local-times.md) |
+| 092 | 2026-12-01 | `24359d3` | [Settings page, system logs and own account - built for real](2026-12-01-092-settings-logs-profile.md) |
+| 093 | 2026-12-01 | `24359d3` | [After photo upload, and assignment notes that were silently lost](2026-12-01-093-after-photo-and-assignment-notes.md) |
+| 094 | 2026-12-01 | `24359d3` | [Edit user and three-dot menu, report export, one date format everywhere](2026-12-01-094-edit-user-export-formats.md) |
+| 095 | 2026-12-01 | `24359d3` | [App - no invented pins or coordinates, pin and barangay text fixed](2026-12-01-095-app-no-invented-locations.md) |
+| 096 | 2026-12-01 | `24359d3` | [Only two report categories - the unused "Others" category removed](2026-12-01-096-two-report-categories-only.md) |
+| 097 | 2026-12-01 | `24359d3` | [Announcements page in the admin panel](2026-12-01-097-announcements-page.md) |
+| 098 | 2026-12-01 | `24359d3` | [Overdue reports - target days, badges, office performance](2026-12-01-098-overdue-reports.md) |
+| 099 | 2026-12-01 | `24359d3` | [Possible duplicates - same concern within 100 m](2026-12-01-099-possible-duplicates.md) |
+| 100 | 2026-12-01 | `24359d3` | [Printable summary report (print / save as PDF)](2026-12-01-100-printable-summary-report.md) |
+| 101 | 2026-12-01 | `24359d3` | [Assign form opens by itself after approving](2026-12-01-101-assign-form-opens-after-approve.md) |
+| 102 | 2026-12-01 | `24359d3` | [Assign Office tip no longer mentions "Others"](2026-12-01-102-assign-tip-without-others.md) |
