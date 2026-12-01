@@ -1,0 +1,2336 @@
+{
+  "civ-main/lib/app.dart": {
+    "mtime": 1792555164.2640564,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e242a06b2cf6ed95a0d42d3c3143a709",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/constants/api_constants.dart": {
+    "mtime": 1792561975.7337246,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6f930cc182fbe92bcfae78ef635f3c64",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/constants/app_colors.dart": {
+    "mtime": 1792555164.265053,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d6ecfa31eac7475bc5f1db9e9f6de14d",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/constants/app_icons.dart": {
+    "mtime": 1792555164.5278108,
+    "seen": 1792562983.2498584,
+    "ast_hash": "db837014a69323143f7dc28c601fd3bf",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/constants/app_images.dart": {
+    "mtime": 1792555164.5288134,
+    "seen": 1792562983.2498584,
+    "ast_hash": "137cf7b0a74eefd077b1da2dc7eb35d3",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/constants/app_strings.dart": {
+    "mtime": 1792555164.529811,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9ae25856860a2f47d50add232b758b5e",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/network/api_client.dart": {
+    "mtime": 1792555164.5308087,
+    "seen": 1792562983.2498584,
+    "ast_hash": "99eddb1c589f094dc1c11b7eb7ae3aa8",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/routes/app_routes.dart": {
+    "mtime": 1792555164.5308087,
+    "seen": 1792562983.2498584,
+    "ast_hash": "75267c548702105e401ba279bbc8e6be",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/routes/route_generator.dart": {
+    "mtime": 1792558945.1399987,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3683cbd96ceecc2ec4245466066669e3",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/state/app_state.dart": {
+    "mtime": 1792555164.5318105,
+    "seen": 1792562983.2498584,
+    "ast_hash": "baff11d37ae91e3f1941d40225fcc587",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/theme/app_theme.dart": {
+    "mtime": 1792555164.5328035,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a1dfe648778c1bee1fa341f419c4fec7",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/theme/light_theme.dart": {
+    "mtime": 1792555164.5338001,
+    "seen": 1792562983.2498584,
+    "ast_hash": "410b883b54bc60f3f46f198580f57bd5",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/theme/text_styles.dart": {
+    "mtime": 1792555164.5338001,
+    "seen": 1792562983.2498584,
+    "ast_hash": "cbef79c06de3e4b75250707c17437799",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/utils/dummy_data.dart": {
+    "mtime": 1792555164.6842234,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f4283d681004b35dc63b540a6299bce7",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/utils/helpers.dart": {
+    "mtime": 1792555164.6842234,
+    "seen": 1792562983.2498584,
+    "ast_hash": "382dabfa97b371952708790f3a9bc6fe",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/core/utils/validators.dart": {
+    "mtime": 1792555164.6842234,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2bce325487ea52534bb0d005cfa0038f",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/main.dart": {
+    "mtime": 1792555164.685733,
+    "seen": 1792562983.2498584,
+    "ast_hash": "386c6e09dcaf1184b6047891b271825c",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/models/notification_model.dart": {
+    "mtime": 1792555164.6867554,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9f2af4c46fff4a26d710b02ce98acdaf",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/models/office.dart": {
+    "mtime": 1792555164.687752,
+    "seen": 1792562983.2498584,
+    "ast_hash": "12f6cd179c54d4f82ab78a73cb3dca9c",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/models/report.dart": {
+    "mtime": 1792555164.687752,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bf882016bef5cb7c7f23b8ce690a6af3",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/models/user.dart": {
+    "mtime": 1792555164.7523518,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ef23e1e3211e2e088fe79e6c680322d2",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/auth/forgot_password_flow.dart": {
+    "mtime": 1792563896.3266995,
+    "seen": 1792564004.0952876,
+    "ast_hash": "f2569deb99a289a1716b1b8c72d17d32",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/auth/login_screen.dart": {
+    "mtime": 1792555164.7558565,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c1fdf07c8472ba9791c23cb9a50c420b",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/auth/otp_screen.dart": {
+    "mtime": 1792558945.1469605,
+    "seen": 1792562983.2498584,
+    "ast_hash": "17f17c7307434fe07ac54bd25e221507",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/auth/register_screen.dart": {
+    "mtime": 1792563921.0595932,
+    "seen": 1792564004.0952876,
+    "ast_hash": "add55a5bc7c58fe80a78c3d35d34d5e8",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/community_map/community_map_screen.dart": {
+    "mtime": 1792555164.8435469,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d9a57ccafe222c10dd83ce1fd6fb11af",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/home/home_screen.dart": {
+    "mtime": 1792555164.8445454,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5a0c4a4f0e9730908ddc7aac4dd6e7fb",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/landing/landing_screen.dart": {
+    "mtime": 1792555164.8445454,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3489c18897103f530c5ed684671bf7ee",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/map_preview/private_map_screen.dart": {
+    "mtime": 1792555164.8460546,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c8ff5340a9a073c082d971871ab766f2",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/my_reports/my_reports_screen.dart": {
+    "mtime": 1792555164.8470564,
+    "seen": 1792562983.2498584,
+    "ast_hash": "03d8f66cfff91ca40ebf6983726c4f12",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/notifications/notification_screen.dart": {
+    "mtime": 1792555164.8475628,
+    "seen": 1792562983.2498584,
+    "ast_hash": "cddb73a9fb36e73ee0b517300ce9f9d9",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/profile/profile_screen.dart": {
+    "mtime": 1792555164.848565,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7a10fd847e1ad7d34ce067b6f393f13f",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/_report_stepper.dart": {
+    "mtime": 1792555164.848565,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7860200b3dbb767ae720cf7f0537c717",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_category.dart": {
+    "mtime": 1792555164.8495622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "903d4061df1410ff4e49a4ca4e587b32",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_concern.dart": {
+    "mtime": 1792555164.9395063,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f4a745430742a019749a7433bc542755",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_details.dart": {
+    "mtime": 1792555164.9405024,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f08cf032f89fcd450a721cdd7c18ec27",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_issue.dart": {
+    "mtime": 1792555164.9405024,
+    "seen": 1792562983.2498584,
+    "ast_hash": "20795530925904fa5b1a230f09eae661",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_location.dart": {
+    "mtime": 1792555164.941501,
+    "seen": 1792562983.2498584,
+    "ast_hash": "384d93d99e8e25e13b5d5b3caa3fb365",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_photo.dart": {
+    "mtime": 1792555164.941501,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6cb79e452e0ad508af5743ce3991c8f5",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_review.dart": {
+    "mtime": 1792555164.9424984,
+    "seen": 1792562983.2498584,
+    "ast_hash": "57169b29af3d14e71c3a58064cb42585",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/report/report_submitted.dart": {
+    "mtime": 1792555164.9434955,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ebfe9dbc1297b0177bf5290c4a800547",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/splash/splash_screen.dart": {
+    "mtime": 1792555164.9444923,
+    "seen": 1792562983.2498584,
+    "ast_hash": "654a8a66b94aa0ca8b5b73ac0ece0ef9",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/track_report/status_update_screen.dart": {
+    "mtime": 1792555164.9460008,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e1bcfdf6fed186abeb27d26b0c9e052b",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/track_report/track_report_screen.dart": {
+    "mtime": 1792555164.9470184,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b0237b059c5500f70a14f7939fbcea2e",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/visitor/track_by_reference_screen.dart": {
+    "mtime": 1792555164.948022,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7267aa8289c89451da04555981d117ed",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/visitor/visitor_about_screen.dart": {
+    "mtime": 1792555164.94902,
+    "seen": 1792562983.2498584,
+    "ast_hash": "25e006486e4b317c94f74747de749e7c",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/visitor/visitor_reports_screen.dart": {
+    "mtime": 1792555165.160372,
+    "seen": 1792562983.2498584,
+    "ast_hash": "de90a487d9d409d20321d03f87d285dd",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/screens/visitor/visitor_shell.dart": {
+    "mtime": 1792555165.160372,
+    "seen": 1792562983.2498584,
+    "ast_hash": "01a8b3ec247e59b3fedae4bee4bdfe53",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/services/announcement_service.dart": {
+    "mtime": 1792555165.161369,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e361b84116f8a6aafb2252f336cdde39",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/services/auth_service.dart": {
+    "mtime": 1792561975.7337246,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2d01716740070eb3887810e85ad76723",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/services/notification_service.dart": {
+    "mtime": 1792555165.2230957,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5d6a64b3225c981a5920f58785e63b08",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/services/report_service.dart": {
+    "mtime": 1792555165.2240925,
+    "seen": 1792562983.2498584,
+    "ast_hash": "43062e788675ef3e1622a0831a105cad",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/services/semaphore_service.dart": {
+    "mtime": 1792555165.2240925,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a94976fe397b2dd0b9a54931aad147ae",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/buttons/icon_button.dart": {
+    "mtime": 1792555165.2250915,
+    "seen": 1792562983.2498584,
+    "ast_hash": "76f476a6d20ef6c125e0c8f2e973fc06",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/buttons/primary_button.dart": {
+    "mtime": 1792555165.2250915,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d7f58dcf43081a142d50be7d9c5b0e26",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/buttons/secondary_button.dart": {
+    "mtime": 1792555165.2260866,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ea7e0df288eba9a2f88536a516cb8b83",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/cards/activity_card.dart": {
+    "mtime": 1792555165.2265916,
+    "seen": 1792562983.2498584,
+    "ast_hash": "16fe7edfe593723c9448c98f565b7cb4",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/cards/notification_card.dart": {
+    "mtime": 1792555165.2265916,
+    "seen": 1792562983.2498584,
+    "ast_hash": "99bee03ba089d1bf30c1bad69bcc0425",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/cards/report_card.dart": {
+    "mtime": 1792555165.3072498,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e43d3d1e92d69e5e17ac61d5718849f4",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/cards/status_card.dart": {
+    "mtime": 1792555165.3082595,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7a13e39621a1c59d76a31f1903f2cf15",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/app_dialog.dart": {
+    "mtime": 1792555165.3092568,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f23817d8aeb46d0b0dba75e2c192b719",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/app_network_image.dart": {
+    "mtime": 1792555165.3092568,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d405a07a8628d74393e17a3091f8c4f3",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/empty_state.dart": {
+    "mtime": 1792555165.3774238,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5a97f42e7f343ba707ebee098ef8113f",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/loading.dart": {
+    "mtime": 1792555165.3774238,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1fe6609d2981f0d26ab21d8cd9707a8d",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/section_title.dart": {
+    "mtime": 1792555165.378426,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e468bdcdcedaa0cf1cd7d8650c573305",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/skeleton.dart": {
+    "mtime": 1792555165.3814175,
+    "seen": 1792562983.2498584,
+    "ast_hash": "21179810fbd42fb187e3e640539694be",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/status_chip.dart": {
+    "mtime": 1792555165.3814175,
+    "seen": 1792562983.2498584,
+    "ast_hash": "840c5d6c0004a8e18c31918a05e21d93",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/inputs/custom_textfield.dart": {
+    "mtime": 1792555165.383412,
+    "seen": 1792562983.2498584,
+    "ast_hash": "77e103a6c76fb481828f714d0db86824",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/inputs/otp_box.dart": {
+    "mtime": 1792562560.4084575,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8f7235268852b2af1c3355a83d7c538f",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/inputs/search_field.dart": {
+    "mtime": 1792555165.38441,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ad71088c7b8089de15917da237a30fac",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/map/filter_chip.dart": {
+    "mtime": 1792555165.38441,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2d3fc24018b4da0640d3d469b5603abe",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/map/map_marker.dart": {
+    "mtime": 1792555165.38441,
+    "seen": 1792562983.2498584,
+    "ast_hash": "489ad0e474e38e59f3e5974053a3fa7e",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/map/map_preview.dart": {
+    "mtime": 1792555165.3859184,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fe69ae912f5f49797a7196d8b8d9bf16",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/navigation/app_bar.dart": {
+    "mtime": 1792555165.3859184,
+    "seen": 1792562983.2498584,
+    "ast_hash": "478d26724108539ee8a1351dc2e83c28",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/navigation/bottom_nav.dart": {
+    "mtime": 1792555165.3859184,
+    "seen": 1792562983.2498584,
+    "ast_hash": "824439ff5ac50276613fe5f2fc152abf",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/timeline/progress_timeline.dart": {
+    "mtime": 1792555165.3869336,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ef6912a9f42fe7fe74009888c07e9fe7",
+    "semantic_hash": ""
+  },
+  "civ-main/test/widget_test.dart": {
+    "mtime": 1792555165.4844875,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5ca5f2c9b9e2a6c40f7652fb816e6c5e",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/announcements/_form.blade.php": {
+    "mtime": 1792555167.8511302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "4643814a5ef3eedbbdb8f737a6bbe446",
+    "semantic_hash": "4643814a5ef3eedbbdb8f737a6bbe446"
+  },
+  "laravel/resources/views/admin/announcements/index.blade.php": {
+    "mtime": 1792555167.8511302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f64a7a6314acb41603e49f5196dbbd6e",
+    "semantic_hash": "f64a7a6314acb41603e49f5196dbbd6e"
+  },
+  "laravel/resources/views/admin/citizen-reports/index.blade.php": {
+    "mtime": 1792555167.8521302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "14f69dc45140b89bf488cfe900857756",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/citizen-reports/show.blade.php": {
+    "mtime": 1792555167.8521302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2bddd976054f03d7d17fdc9f5272c326",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/dashboard.blade.php": {
+    "mtime": 1792555167.8521302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a2abaf400fe720f7bfa6e19053fd013d",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/layout.blade.php": {
+    "mtime": 1792555167.8784275,
+    "seen": 1792562983.2498584,
+    "ast_hash": "24517718a59b31b1c70208468e6a68da",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/login.blade.php": {
+    "mtime": 1792555167.8794253,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ffd33b63f9d3ebbc21b7c5f77e7d004e",
+    "semantic_hash": "ffd33b63f9d3ebbc21b7c5f77e7d004e"
+  },
+  "laravel/resources/views/admin/map.blade.php": {
+    "mtime": 1792555167.8794253,
+    "seen": 1792562983.2498584,
+    "ast_hash": "778dbf063301bd279d7134baf9333ad7",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/admin/offices/_form.blade.php": {
+    "mtime": 1792555167.8804233,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e0cff189badab348f304e902284891c2",
+    "semantic_hash": "e0cff189badab348f304e902284891c2"
+  },
+  "laravel/resources/views/admin/offices/index.blade.php": {
+    "mtime": 1792555167.8804233,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9a85170624b4d9d1179468dbc6926946",
+    "semantic_hash": "9a85170624b4d9d1179468dbc6926946"
+  },
+  "laravel/resources/views/admin/partials/status-badge.blade.php": {
+    "mtime": 1792555167.8814213,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0387743f691a2dd12d3c2228f053e2a5",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/welcome.blade.php": {
+    "mtime": 1792555167.8824165,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f9f90b3bab40fd1d366e9b54466deac7",
+    "semantic_hash": "f9f90b3bab40fd1d366e9b54466deac7"
+  },
+  "AGENTS.md": {
+    "mtime": 1792555163.6439066,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a971d4ab1e1f46866c9960fe3f6a0106",
+    "semantic_hash": ""
+  },
+  "civ-main/FEATURES.md": {
+    "mtime": 1792555163.6503208,
+    "seen": 1792562983.2498584,
+    "ast_hash": "075d6b3efcc0c55fa0791c68919edcf6",
+    "semantic_hash": ""
+  },
+  "civ-main/INTEGRATION_CONTEXT.md": {
+    "mtime": 1792555163.6513183,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f03afe39c5aacd14563965360eec682f",
+    "semantic_hash": ""
+  },
+  "civ-main/MAP_FLOW.md": {
+    "mtime": 1792555163.6523154,
+    "seen": 1792562983.2498584,
+    "ast_hash": "45650872eda420ec67e9504ce1b09a0d",
+    "semantic_hash": ""
+  },
+  "civ-main/README.md": {
+    "mtime": 1792555163.6523154,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a9a925552889f13b6b9fe7b916cf9490",
+    "semantic_hash": ""
+  },
+  "civ-main/analysis_options.yaml": {
+    "mtime": 1792555163.653313,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9ec7b1eff0fd95a9d2922aae93ff8d36",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": {
+    "mtime": 1792555164.0598736,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f7ee1b402881509d197f34963e569927",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/CMakeLists.txt": {
+    "mtime": 1792555165.3879302,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5d6acbb8bf4b950b5e4b9a5c04354bd0",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/flutter/CMakeLists.txt": {
+    "mtime": 1792555165.388934,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2195470ce31675d31db5a37590d011f6",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/runner/CMakeLists.txt": {
+    "mtime": 1792555165.39243,
+    "seen": 1792562983.2498584,
+    "ast_hash": "30cc1614b16214b66c014af09ba699eb",
+    "semantic_hash": ""
+  },
+  "civ-main/pubspec.yaml": {
+    "mtime": 1792555165.4834907,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2eee35c9559a3119845e23f99cff80c4",
+    "semantic_hash": ""
+  },
+  "civ-main/web/index.html": {
+    "mtime": 1792555165.5119393,
+    "seen": 1792562983.2498584,
+    "ast_hash": "372c09f430dc53a686c97b9f5a262034",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/CMakeLists.txt": {
+    "mtime": 1792555165.5129368,
+    "seen": 1792562983.2498584,
+    "ast_hash": "cb8d5ccd22784a5ab0da3e22fe5b047d",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/flutter/CMakeLists.txt": {
+    "mtime": 1792555165.5144453,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bbf66fed5180bd9ae8198b8d7c4a0001",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/CMakeLists.txt": {
+    "mtime": 1792555165.5159626,
+    "seen": 1792562983.2498584,
+    "ast_hash": "028602ab9754bffe716659ada7590d29",
+    "semantic_hash": ""
+  },
+  "instruction.md": {
+    "mtime": 1792555167.601413,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5c49b0da3c1c6c72ff1da9fbb5045be4",
+    "semantic_hash": ""
+  },
+  "laravel/DEVLOG.md": {
+    "mtime": 1792555167.6034212,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0f81eaaa93b3792d86f5e4c75ae7e146",
+    "semantic_hash": ""
+  },
+  "laravel/README.md": {
+    "mtime": 1792555167.6034212,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0ddfbe6fbc5df07fe6111f1a09cb462a",
+    "semantic_hash": ""
+  },
+  "laravel/docs/DEVLOG.md": {
+    "mtime": 1792555167.784215,
+    "seen": 1792562983.2498584,
+    "ast_hash": "cb67bffb3fea5f92471b3c9008742028",
+    "semantic_hash": ""
+  },
+  "laravel/public/analytics.html": {
+    "mtime": 1792555167.7877443,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7dae1c2742cec44fefe6e2e42120eb3f",
+    "semantic_hash": ""
+  },
+  "laravel/public/assign-office.html": {
+    "mtime": 1792555167.788741,
+    "seen": 1792562983.2498584,
+    "ast_hash": "847bd27db622ad30d89130653206be9f",
+    "semantic_hash": ""
+  },
+  "laravel/public/dashboard.html": {
+    "mtime": 1792555167.82792,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ec029ebc577ecf792af8f473994b5c51",
+    "semantic_hash": ""
+  },
+  "laravel/public/gis-map.html": {
+    "mtime": 1792555167.828921,
+    "seen": 1792562983.2498584,
+    "ast_hash": "80c0c637df67887211c7c64703b74b0d",
+    "semantic_hash": ""
+  },
+  "laravel/public/index.html": {
+    "mtime": 1792555167.8299198,
+    "seen": 1792562983.2498584,
+    "ast_hash": "272e739da5e58d6239c4a46cd1a0a900",
+    "semantic_hash": ""
+  },
+  "laravel/public/monitoring.html": {
+    "mtime": 1792555167.8339086,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7d45cc6fb61460708c89d75cfa398750",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/analytics.html": {
+    "mtime": 1792555167.8339086,
+    "seen": 1792562983.2498584,
+    "ast_hash": "77018396696516e792cd69ce8c2ad4f8",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/dashboard.html": {
+    "mtime": 1792555167.834905,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5fc31a1d3f1b91e91c12c7648c4c241b",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/inprogress.html": {
+    "mtime": 1792555167.8364086,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c62b0fb26aaf6cbbfe460c209a5d4302",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/map.html": {
+    "mtime": 1792555167.8364086,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d4b4d276bc754a04d806b483a06148db",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/report-details.html": {
+    "mtime": 1792555167.8380609,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f110e1357a0c38aa48f1daad0a3fba29",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/reports.html": {
+    "mtime": 1792555167.8380609,
+    "seen": 1792562983.2498584,
+    "ast_hash": "98ea0b1fa6910268ea903258a5390d24",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/resolved.html": {
+    "mtime": 1792555167.8380609,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c8d2c7951654ef93095876b1c8b7c10d",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/cenro/settings.html": {
+    "mtime": 1792555167.8390667,
+    "seen": 1792562983.2498584,
+    "ast_hash": "732b8a1eb34db5e0212cd4b29343de27",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/analytics.html": {
+    "mtime": 1792555167.8390667,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9cc243c01a1bb38a13986cb579467af9",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/dashboard.html": {
+    "mtime": 1792555167.840079,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c8e8bbbfe1c07041fb1a88c0fc470520",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/inprogress.html": {
+    "mtime": 1792555167.840079,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7b3c252efcaee35e73a9f0271178d097",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/map.html": {
+    "mtime": 1792555167.8410752,
+    "seen": 1792562983.2498584,
+    "ast_hash": "4d70bd67e9a6254f68532d33cef09197",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/report-details.html": {
+    "mtime": 1792555167.8420737,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ec618894a88fde4d33a53c4c003faa79",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/reports.html": {
+    "mtime": 1792555167.8420737,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e2200ce165cc1d56d572a6a811a07de9",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/resolved.html": {
+    "mtime": 1792555167.84307,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0c64187dc84341392937e9cc23be0cff",
+    "semantic_hash": ""
+  },
+  "laravel/public/offices/ceo/settings.html": {
+    "mtime": 1792555167.84307,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a03210e3e0044e35a1afce54669949a9",
+    "semantic_hash": ""
+  },
+  "laravel/public/pending-reports.html": {
+    "mtime": 1792555167.8440676,
+    "seen": 1792562983.2498584,
+    "ast_hash": "914ad2adedbc93f4fc1f61fdcac9d705",
+    "semantic_hash": ""
+  },
+  "laravel/public/report-details.html": {
+    "mtime": 1792555167.845065,
+    "seen": 1792562983.2498584,
+    "ast_hash": "50bcc1e3fcc79719ce70ff0f44cbd75e",
+    "semantic_hash": ""
+  },
+  "laravel/public/resolved-reports.html": {
+    "mtime": 1792555167.845065,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e9b032f59cae072b6aafe339afda8651",
+    "semantic_hash": ""
+  },
+  "laravel/public/robots.txt": {
+    "mtime": 1792555167.8460622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca",
+    "semantic_hash": ""
+  },
+  "laravel/public/settings.html": {
+    "mtime": 1792555167.8465679,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d2b3743d09db5f3b5ce9614570dd9cc3",
+    "semantic_hash": ""
+  },
+  "laravel/public/users.html": {
+    "mtime": 1792555167.8475697,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f43a514b3e5ac837dfd54d4dcb068427",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1792555163.6588867,
+    "seen": 1792562983.2498584,
+    "ast_hash": "13e9c72ec37fac220397aa819fa1ef2d",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1792555163.6598847,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6270344430679711b81476e29878caa7",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1792555163.6608818,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a0a8db5985280b3679d99a820ae2db79",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1792555163.6618786,
+    "seen": 1792562983.2498584,
+    "ast_hash": "afe1b655b9f32da22f9a4301bb8e6ba8",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1792555163.6628764,
+    "seen": 1792562983.2498584,
+    "ast_hash": "57838d52c318faff743130c3fcfae0c6",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": {
+    "mtime": 1792555163.898658,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c785f8932297af4acd5f5ccb7630f01c",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": {
+    "mtime": 1792555164.053339,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a2f8558fb1d42514111fbbb19fb67314",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": {
+    "mtime": 1792555164.0543458,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2247a840b6ee72b8a069208af170e5b1",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": {
+    "mtime": 1792555164.0543458,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1b3b1538136316263c7092951e923e9d",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": {
+    "mtime": 1792555164.0543458,
+    "seen": 1792562983.2498584,
+    "ast_hash": "be8887071dd7ec39cb754d236aa9584f",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": {
+    "mtime": 1792555164.0543458,
+    "seen": 1792562983.2498584,
+    "ast_hash": "043119ef4faa026ff82bd03f241e5338",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": {
+    "mtime": 1792555164.0558622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2b1452c4c1bda6177b4fbbb832df217f",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": {
+    "mtime": 1792555164.0558622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2247a840b6ee72b8a069208af170e5b1",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": {
+    "mtime": 1792555164.056876,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8245359312aea1b0d2412f79a07b0ca5",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": {
+    "mtime": 1792555164.056876,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5b3c0902200ce596e9848f22e1f0fe0e",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": {
+    "mtime": 1792555164.056876,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5b3c0902200ce596e9848f22e1f0fe0e",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": {
+    "mtime": 1792555164.0578735,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e419d22a37bc40ba185aca1acb6d4ac6",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": {
+    "mtime": 1792555164.0578735,
+    "seen": 1792562983.2498584,
+    "ast_hash": "36c0d7a7132bdde18898ffdfcfcdc4d2",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": {
+    "mtime": 1792555164.0578735,
+    "seen": 1792562983.2498584,
+    "ast_hash": "643842917530acf4c5159ae851b0baf2",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": {
+    "mtime": 1792555164.0578735,
+    "seen": 1792562983.2498584,
+    "ast_hash": "665cb5e3c5729da6d639d26eff47a503",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png": {
+    "mtime": 1792555164.0588763,
+    "seen": 1792562983.2498584,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png": {
+    "mtime": 1792555164.0588763,
+    "seen": 1792562983.2498584,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png": {
+    "mtime": 1792555164.0598736,
+    "seen": 1792562983.2498584,
+    "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png": {
+    "mtime": 1792555165.4059644,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c9becc9105f8cabce934d20c7bfb6aac",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png": {
+    "mtime": 1792555165.4658604,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3ded30823804caaa5ccc944067c54a36",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png": {
+    "mtime": 1792555165.466898,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8bf511604bc6ed0a6aeb380c5113fdcf",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png": {
+    "mtime": 1792555165.4678957,
+    "seen": 1792562983.2498584,
+    "ast_hash": "dfe2c93d1536ae02f085cc63faa3430e",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png": {
+    "mtime": 1792555165.4678957,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8e0ae58e362a6636bdfccbc04da2c58c",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png": {
+    "mtime": 1792555165.4698975,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0ad44039155424738917502c69667699",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png": {
+    "mtime": 1792555165.4698975,
+    "seen": 1792562983.2498584,
+    "ast_hash": "04e7b6ef05346c70b663ca1d97de3ad5",
+    "semantic_hash": ""
+  },
+  "civ-main/web/favicon.png": {
+    "mtime": 1792555165.486099,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5dcef449791fa27946b3d35ad8803796",
+    "semantic_hash": ""
+  },
+  "civ-main/web/icons/Icon-192.png": {
+    "mtime": 1792555165.4880977,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ac9a721a12bbc803b44f645561ecb1e1",
+    "semantic_hash": ""
+  },
+  "civ-main/web/icons/Icon-512.png": {
+    "mtime": 1792555165.4891,
+    "seen": 1792562983.2498584,
+    "ast_hash": "96e752610906ba2a93c65f8abe1645f1",
+    "semantic_hash": ""
+  },
+  "civ-main/web/icons/Icon-maskable-192.png": {
+    "mtime": 1792555165.4891,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c457ef57daa1d16f64b27b786ec2ea3c",
+    "semantic_hash": ""
+  },
+  "civ-main/web/icons/Icon-maskable-512.png": {
+    "mtime": 1792555165.5119393,
+    "seen": 1792562983.2498584,
+    "ast_hash": "301a7604d45b3e739efc881eb04896ea",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/changelog/SKILL.md": {
+    "mtime": 1792555163.6343913,
+    "seen": 1792562983.2498584,
+    "ast_hash": "708f7d4171b387e193ab2ef6e96f1c45",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-04-001-initial-backup.md": {
+    "mtime": 1792555165.5245204,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6470f886068df806a44dcc7065db068f",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-002-graphify-setup.md": {
+    "mtime": 1792555165.5245204,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bfa70a1a50026f6b756de41c9886db82",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-003-ios-permissions.md": {
+    "mtime": 1792555165.5500498,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8f1a660fbadb9c79092601bd57bc4196",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-004-api-base-url-demo-button.md": {
+    "mtime": 1792555165.551047,
+    "seen": 1792562983.2498584,
+    "ast_hash": "15051a26ca0a7eab1e5cdaf9df23025a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-005-android-branding.md": {
+    "mtime": 1792555165.5520449,
+    "seen": 1792562983.2498584,
+    "ast_hash": "796b2c061ed074934c5ea107ee66158a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-006-401-json-db-timezone.md": {
+    "mtime": 1792555165.5520449,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ba9383a81a5c761628d2a0e2701bbb0a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-007-docs-backend-truth.md": {
+    "mtime": 1792555165.5520449,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ee84662db3cb33855a3887a970209d98",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-008-report-visibility.md": {
+    "mtime": 1792555165.5520449,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9736f51d58437fdc8be60d73e66fc2c1",
+    "semantic_hash": ""
+  },
+  "docs/changes/README.md": {
+    "mtime": 1792568083.9199026,
+    "seen": 1792568095.0209014,
+    "ast_hash": "d22d0333925bb9e190176837c0e269e8",
+    "semantic_hash": ""
+  },
+  "docs/changes/TEMPLATE.md": {
+    "mtime": 1792555165.868888,
+    "seen": 1792562983.2498584,
+    "ast_hash": "902824769c687c72b44592c937f92414",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/timeline/rejection_notice.dart": {
+    "mtime": 1792555165.3869336,
+    "seen": 1792562983.2498584,
+    "ast_hash": "af5fc303011927beb018fa0d4ce55e36",
+    "semantic_hash": ""
+  },
+  "laravel/docs/SUPER_ADMIN.md": {
+    "mtime": 1792555167.784215,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d306eba0785dc067da0b01c978ac318f",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-009-reject-with-reason.md": {
+    "mtime": 1792555165.5535538,
+    "seen": 1792562983.2498584,
+    "ast_hash": "dcfccc122e88167b650f4d575720f7be",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-010-repair-dead-admin-endpoints.md": {
+    "mtime": 1792555165.5541945,
+    "seen": 1792562983.2498584,
+    "ast_hash": "202619f85fbc20904cac6dbb4c3ad9c9",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-011-drop-legacy-reports-code.md": {
+    "mtime": 1792555165.5541945,
+    "seen": 1792562983.2498584,
+    "ast_hash": "099f3e0e86582345316c2f7216915589",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-012-super-admin-write-gate.md": {
+    "mtime": 1792555165.5552025,
+    "seen": 1792562983.2498584,
+    "ast_hash": "73369e4f071d86ae0eeee9154b5323fa",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-06-013-super-admin-reference-graph.md": {
+    "mtime": 1792555165.555725,
+    "seen": 1792562983.2498584,
+    "ast_hash": "17674a2cc405805ee6127dcc4cbdb54a",
+    "semantic_hash": ""
+  },
+  "laravel/docs/SETUP_PC.md": {
+    "mtime": 1792555167.784215,
+    "seen": 1792562983.2498584,
+    "ast_hash": "79109a731756e95bdb39ae98fe3e64eb",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-014-xampp-database-import-setup.md": {
+    "mtime": 1792555165.556738,
+    "seen": 1792562983.2498584,
+    "ast_hash": "775d8adea0d585c54a947f4fa098b324",
+    "semantic_hash": ""
+  },
+  "docs/SESSION_CONTEXT.md": {
+    "mtime": 1792568036.7685173,
+    "seen": 1792568095.0209014,
+    "ast_hash": "3dca79ae2ffb7bdd005404571a4bdcd7",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-015-session-context-export.md": {
+    "mtime": 1792555165.5577345,
+    "seen": 1792562983.2498584,
+    "ast_hash": "50ebb729dadf74593129fa68318c092f",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-016-pc-dependency-refresh.md": {
+    "mtime": 1792555165.6086535,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b14180e78c2d0646ae0d549c78eea0ef",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-017-auto-update-run-scripts.md": {
+    "mtime": 1792555165.6570761,
+    "seen": 1792562983.2498584,
+    "ast_hash": "86736ec522d4dbd146252f1ffa31b2ec",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-018-missing-sessions-migration.md": {
+    "mtime": 1792555165.6580722,
+    "seen": 1792562983.2498584,
+    "ast_hash": "374b27289d180e1e564e681c90720c95",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-019-run-app-chrome-and-backend.md": {
+    "mtime": 1792555165.6580722,
+    "seen": 1792562983.2498584,
+    "ast_hash": "00ef19bd9e8650072714ab12cc420a61",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-020-report-photo-storage-link-and-cors.md": {
+    "mtime": 1792555165.6590743,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d37e9dc015b1379bdd32b6fe471dada1",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-021-pc-health-check-scripts.md": {
+    "mtime": 1792555165.6590743,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fa13dbc30309a1f80ea8cd2cbc28d0d8",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-022-pull-vs-install-on-pc.md": {
+    "mtime": 1792555165.660072,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ce8cad6aa1e0932d9f9012de8227ce60",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-07-023-sessions-migration-in-pc-setup.md": {
+    "mtime": 1792555165.7873452,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6a900d4b5d9e5b6cc104eacb35f3ad2b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1792555163.6449049,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f65dd96366f198acfd2c60880dfdaf03",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-024-pull-civilwatch-check-pc.md": {
+    "mtime": 1792555165.7873452,
+    "seen": 1792562983.2498584,
+    "ast_hash": "22de6066cfaf5fd1942456e8045599d0",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-025-qa-gis-status-palette-and-map-scope.md": {
+    "mtime": 1792555165.7883475,
+    "seen": 1792562983.2498584,
+    "ast_hash": "909bbc6da758f66707350646ddb37b87",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-026-category-naming-and-filter-integrity.md": {
+    "mtime": 1792555165.789345,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a8312d9202a003f3fc9937b24685b3d5",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-027-date-filter-search-and-dynamic-range-labels.md": {
+    "mtime": 1792555165.7903426,
+    "seen": 1792562983.2498584,
+    "ast_hash": "49c28d61da89c22fd389a9d3428fb99b",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-028-login-creds-and-users-table-from-api.md": {
+    "mtime": 1792555165.7903426,
+    "seen": 1792562983.2498584,
+    "ast_hash": "84ee58bb2990c2aaf4640fd640c3697a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-029-polish-cleanup-docs.md": {
+    "mtime": 1792555165.7913396,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e91e5e283785f5ba9b54ca1fa8a05796",
+    "semantic_hash": ""
+  },
+  ".opencode/opencode.json": {
+    "mtime": 1792555163.6333935,
+    "seen": 1792562983.2498584,
+    "ast_hash": "72b4f907d836406332d788614c93aa22",
+    "semantic_hash": ""
+  },
+  "check_pc.ps1": {
+    "mtime": 1792555163.6479163,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b37156d8d32c0357c8dffa034b955f34",
+    "semantic_hash": ""
+  },
+  "check_pc.sh": {
+    "mtime": 1792555163.6483,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d72760da1f8011c7b1e2193b266f70cf",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/build.gradle.kts": {
+    "mtime": 1792555163.653313,
+    "seen": 1792562983.2498584,
+    "ast_hash": "63dd3b0fece7d9984c8726cb46e989f2",
+    "semantic_hash": ""
+  },
+  "civ-main/android/app/src/main/kotlin/com/civilwatch/app/MainActivity.kt": {
+    "mtime": 1792555163.6558874,
+    "seen": 1792562983.2498584,
+    "ast_hash": "de88858cb54657cd8f213cbc15353b31",
+    "semantic_hash": ""
+  },
+  "civ-main/android/build.gradle.kts": {
+    "mtime": 1792555163.6638732,
+    "seen": 1792562983.2498584,
+    "ast_hash": "803fe22651fbe96ed401eb0b66a492d1",
+    "semantic_hash": ""
+  },
+  "civ-main/android/settings.gradle.kts": {
+    "mtime": 1792555163.6673748,
+    "seen": 1792562983.2498584,
+    "ast_hash": "087a01c04d081ae02a8e5db89f4bf3f3",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/RunnerTests/RunnerTests.swift": {
+    "mtime": 1792555164.2620614,
+    "seen": 1792562983.2498584,
+    "ast_hash": "24e5d095048eb86c30423f4e04b6e57b",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/AppDelegate.swift": {
+    "mtime": 1792555163.8966594,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9e1de9c329a3fe4931876063de95132b",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1792555163.8976607,
+    "seen": 1792562983.2498584,
+    "ast_hash": "31a08e429403e265cabfb31b3d65f049",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": {
+    "mtime": 1792555164.0588763,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b9e927ac17345f2d5f052fe68a3487f9",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/Runner-Bridging-Header.h": {
+    "mtime": 1792555164.2610483,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7ad7b5cea096132de13ba526b2b9efbe",
+    "semantic_hash": ""
+  },
+  "civ-main/ios/Runner/SceneDelegate.swift": {
+    "mtime": 1792555164.2620614,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0c3e86af131f6a9e547c80b5ed058914",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1792555165.388934,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1b238d11df96640fc6f4415e12cbda5f",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/flutter/generated_plugin_registrant.h": {
+    "mtime": 1792555165.3899288,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d295462c9da9f7fef22dc86c34492318",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/runner/main.cc": {
+    "mtime": 1792555165.39243,
+    "seen": 1792562983.2498584,
+    "ast_hash": "539395bcd63dba20afed0838d136189f",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/runner/my_application.cc": {
+    "mtime": 1792555165.393432,
+    "seen": 1792562983.2498584,
+    "ast_hash": "10fd2ba2163d8409f911aa400699ce7e",
+    "semantic_hash": ""
+  },
+  "civ-main/linux/runner/my_application.h": {
+    "mtime": 1792555165.393432,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ffa1a7c0a2ad45a2c14a921596516ff8",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Flutter/GeneratedPluginRegistrant.swift": {
+    "mtime": 1792555165.3984709,
+    "seen": 1792562983.2498584,
+    "ast_hash": "38d91551ad8e2a857a2418f9cb63d36e",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/RunnerTests/RunnerTests.swift": {
+    "mtime": 1792555165.4824748,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8059f5d27a19c556eeafb49b3f9b7bdd",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/AppDelegate.swift": {
+    "mtime": 1792555165.4034574,
+    "seen": 1792562983.2498584,
+    "ast_hash": "4b52e0b89ebfef9baf45b04548c463d6",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1792555165.4044552,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1d48e925145d4b573a3b5d7960a1c585",
+    "semantic_hash": ""
+  },
+  "civ-main/macos/Runner/MainFlutterWindow.swift": {
+    "mtime": 1792555165.481468,
+    "seen": 1792562983.2498584,
+    "ast_hash": "93c22dae2d93f3dc1402e121901f582b",
+    "semantic_hash": ""
+  },
+  "civ-main/web/manifest.json": {
+    "mtime": 1792555165.5129368,
+    "seen": 1792562983.2498584,
+    "ast_hash": "18b05de58f5aeed2ffa6be1246cc43f1",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1792555165.5144453,
+    "seen": 1792562983.2498584,
+    "ast_hash": "414aba0a505af9c7e0ef643d90b77dd0",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/flutter/generated_plugin_registrant.h": {
+    "mtime": 1792555165.5144453,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0ea33875f9f8e118f9c2ded03e2e2835",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/flutter_window.cpp": {
+    "mtime": 1792555165.516533,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2f463f9b7da67a2d692a012f9ea85e0c",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/flutter_window.h": {
+    "mtime": 1792555165.517534,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7defcc89d4a26d56e801241d624d48fb",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/main.cpp": {
+    "mtime": 1792555165.517534,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c3d601f275ce2e7387e263f7e3883e6f",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/resource.h": {
+    "mtime": 1792555165.518536,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1ade5dd15e613479a15e8832ed276f2b",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/utils.cpp": {
+    "mtime": 1792555165.5205307,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e18900a4c2c2962ad732d3b83f0396b9",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/utils.h": {
+    "mtime": 1792555165.5215285,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fd81e143f5614eb6fd75efe539002853",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/win32_window.cpp": {
+    "mtime": 1792555165.5215285,
+    "seen": 1792562983.2498584,
+    "ast_hash": "571eb8234dbc2661be03aa5f2a4d2fca",
+    "semantic_hash": ""
+  },
+  "civ-main/windows/runner/win32_window.h": {
+    "mtime": 1792555165.5225255,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7569387d58711ab975940f4df3b4bcda",
+    "semantic_hash": ""
+  },
+  "laravel/app/Console/Commands/ClearDummyReports.php": {
+    "mtime": 1792555167.604419,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5ef99b3456f1fcce3247a2c238f5532b",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Admin/AdminAnnouncementController.php": {
+    "mtime": 1792555167.604419,
+    "seen": 1792562983.2498584,
+    "ast_hash": "71300c7f8e08148e3de1d2a369a4f6e9",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Admin/AdminCitizenReportController.php": {
+    "mtime": 1792555167.6059272,
+    "seen": 1792562983.2498584,
+    "ast_hash": "70cbb89bd72176edecddba35e75f0774",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Admin/AdminOfficeController.php": {
+    "mtime": 1792555167.6089287,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f42fd0bb43086e1ca29efaa1a1b6c5c4",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Admin/AdminWebController.php": {
+    "mtime": 1792555167.6104364,
+    "seen": 1792562983.2498584,
+    "ast_hash": "925973e866273148480bb25a6d02db5c",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/AnalyticsController.php": {
+    "mtime": 1792555167.6104364,
+    "seen": 1792562983.2498584,
+    "ast_hash": "607d0f9610eddcf0f534269bf72a84bf",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/AuthController.php": {
+    "mtime": 1792555167.6304648,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d92b950409b8f1c03e6ecd459c35c32c",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Controller.php": {
+    "mtime": 1792555167.6304648,
+    "seen": 1792562983.2498584,
+    "ast_hash": "25a307335c0719bc9a91b3f7babd186d",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Mobile/MobileAnnouncementController.php": {
+    "mtime": 1792555167.6314619,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ff9a3787b893f94b7e9a6c49c2cff99e",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Mobile/MobileAuthController.php": {
+    "mtime": 1792561967.615518,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5804be7d73140eac111e2ce07d1e1ae9",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Mobile/MobileNotificationController.php": {
+    "mtime": 1792555167.6801171,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a202d38c3a9878870ac401e3c9837029",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/Mobile/MobileReportController.php": {
+    "mtime": 1792555167.680623,
+    "seen": 1792562983.2498584,
+    "ast_hash": "07941fc9fd732aec37e5e342b4c9191a",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/NotificationController.php": {
+    "mtime": 1792555167.680623,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2283f997f3e4e817e1e8ee0974636b08",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Controllers/UserController.php": {
+    "mtime": 1792555167.6816244,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3f8f8f89930f85c6d17fc99b77bf1110",
+    "semantic_hash": ""
+  },
+  "laravel/app/Http/Middleware/EnsureSuperAdmin.php": {
+    "mtime": 1792555167.6816244,
+    "seen": 1792562983.2498584,
+    "ast_hash": "142c0c3f35db0d181f8dcfa9f3cc7211",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/Announcement.php": {
+    "mtime": 1792555167.6816244,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d8aface58a7013e7a7121b0e4b87d214",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/Citizen.php": {
+    "mtime": 1792555167.6826217,
+    "seen": 1792562983.2498584,
+    "ast_hash": "70f64b733bd97ec746e946ac50e6c2cf",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/CitizenNotification.php": {
+    "mtime": 1792555167.6826217,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b744add807db097290120c03df9908df",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/CitizenReport.php": {
+    "mtime": 1792555167.7084472,
+    "seen": 1792562983.2498584,
+    "ast_hash": "09948a5ecfbc393325ce7a81276bbe96",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/GovernmentOffice.php": {
+    "mtime": 1792555167.710447,
+    "seen": 1792562983.2498584,
+    "ast_hash": "493e6bb98b89157987279d1ffd628f53",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/OtpCode.php": {
+    "mtime": 1792555167.710447,
+    "seen": 1792562983.2498584,
+    "ast_hash": "306aea4400490b90340d3649106f09b9",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/ReportActivity.php": {
+    "mtime": 1792555167.711444,
+    "seen": 1792562983.2498584,
+    "ast_hash": "01c478616ed99e9d5b1557a5d46059f7",
+    "semantic_hash": ""
+  },
+  "laravel/app/Models/User.php": {
+    "mtime": 1792555167.7124414,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d04e29387ddee729cd1c3e5f1a64a0e8",
+    "semantic_hash": ""
+  },
+  "laravel/app/Providers/AppServiceProvider.php": {
+    "mtime": 1792555167.7124414,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5c62ea233e83a381484193cfb22b8c41",
+    "semantic_hash": ""
+  },
+  "laravel/artisan": {
+    "mtime": 1792555167.7208283,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e66bb13691f6184c762c196427d8e685",
+    "semantic_hash": ""
+  },
+  "laravel/bootstrap/app.php": {
+    "mtime": 1792555167.7208283,
+    "seen": 1792562983.2498584,
+    "ast_hash": "15eaf8b6a9edd01b08a292c6c9a7f166",
+    "semantic_hash": ""
+  },
+  "laravel/bootstrap/providers.php": {
+    "mtime": 1792555167.7233498,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fbb0b263604a1f8ec2fff83e6c91164c",
+    "semantic_hash": ""
+  },
+  "laravel/composer.json": {
+    "mtime": 1792555167.7243464,
+    "seen": 1792562983.2498584,
+    "ast_hash": "af4a649f06e63fae4618ee0e0539994a",
+    "semantic_hash": ""
+  },
+  "laravel/config/app.php": {
+    "mtime": 1792555167.7283595,
+    "seen": 1792562983.2498584,
+    "ast_hash": "276578ad68424be59d0998379ae7d4cb",
+    "semantic_hash": ""
+  },
+  "laravel/config/auth.php": {
+    "mtime": 1792555167.7293622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8778c7ee655d76fa93959b60261a2854",
+    "semantic_hash": ""
+  },
+  "laravel/config/cache.php": {
+    "mtime": 1792555167.7293622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "022fdf20e95ddb79949954243e367003",
+    "semantic_hash": ""
+  },
+  "laravel/config/cors.php": {
+    "mtime": 1792555167.7293622,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f3880b364c295a37e7774520e2fc8f44",
+    "semantic_hash": ""
+  },
+  "laravel/config/database.php": {
+    "mtime": 1792555167.7303605,
+    "seen": 1792562983.2498584,
+    "ast_hash": "73996a660a85a90960b5fd5760271e93",
+    "semantic_hash": ""
+  },
+  "laravel/config/filesystems.php": {
+    "mtime": 1792555167.7463892,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bde1aa1027f0448f17348dbd93f3d7ea",
+    "semantic_hash": ""
+  },
+  "laravel/config/logging.php": {
+    "mtime": 1792555167.7473912,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d8255a5c07d3da72c7c9363f0c44bddd",
+    "semantic_hash": ""
+  },
+  "laravel/config/mail.php": {
+    "mtime": 1792555167.7483935,
+    "seen": 1792562983.2498584,
+    "ast_hash": "18601a927b48d38337ba2077426a7d60",
+    "semantic_hash": ""
+  },
+  "laravel/config/queue.php": {
+    "mtime": 1792555167.7493913,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a",
+    "semantic_hash": ""
+  },
+  "laravel/config/services.php": {
+    "mtime": 1792555167.7493913,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e8f75959415ed93389542a1fbe642621",
+    "semantic_hash": ""
+  },
+  "laravel/config/session.php": {
+    "mtime": 1792555167.7503889,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6d9336e9ca1183588abbce7ff7a6f29a",
+    "semantic_hash": ""
+  },
+  "laravel/database/factories/UserFactory.php": {
+    "mtime": 1792555167.7513864,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1c9f381f9c2bc3027971a3bfdbe99164",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/0001_01_01_000000_create_users_table.php": {
+    "mtime": 1792555167.7523875,
+    "seen": 1792562983.2498584,
+    "ast_hash": "905a73b4359064ef7b1ed9f7f79b6efa",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/0001_01_01_000001_create_cache_table.php": {
+    "mtime": 1792555167.7533805,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c3c9268d75f0aeab36e43d901881da5b",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/0001_01_01_000002_create_jobs_table.php": {
+    "mtime": 1792555167.7533805,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f334e372272725e2e25aae362a14c1fc",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2025_01_01_000010_create_personal_access_tokens_table.php": {
+    "mtime": 1792555167.7543776,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b71b4ace758dea2d23f48617d3645d1a",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000001_create_citizens_table.php": {
+    "mtime": 1792555167.7543776,
+    "seen": 1792562983.2498584,
+    "ast_hash": "79816fbe5d3e265345bb1517ab1ae37f",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000002_create_otp_codes_table.php": {
+    "mtime": 1792555167.7548833,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3e1e3be9dbcc09f7195a355ff8b9ab00",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000003_create_government_offices_table.php": {
+    "mtime": 1792555167.7558908,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c9caa5695a1cdd85537225870f988c87",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000004_create_citizen_reports_table.php": {
+    "mtime": 1792555167.7558908,
+    "seen": 1792562983.2498584,
+    "ast_hash": "78098d9d10e28d9a57937a1043fcf597",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000005_create_report_activities_table.php": {
+    "mtime": 1792555167.7564027,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bd8a537daba405c3a6184fcccf12ec48",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000006_create_citizen_notifications_table.php": {
+    "mtime": 1792555167.7564027,
+    "seen": 1792562983.2498584,
+    "ast_hash": "668071e5368264fa42edc44dcb264ff7",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_01_01_000007_create_announcements_table.php": {
+    "mtime": 1792555167.757413,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fd829c28b1fbfb3d4391b658a6e4110f",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_10_06_000001_add_rejected_status_to_citizen_reports.php": {
+    "mtime": 1792555167.758415,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5ead4e49cef50373d56090d6df1a271f",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_10_07_193800_create_sessions_table.php": {
+    "mtime": 1792555167.758415,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ac52b74f733a5ff2464efee0c66b80e8",
+    "semantic_hash": ""
+  },
+  "laravel/database/seeders/AnnouncementSeeder.php": {
+    "mtime": 1792555167.782154,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a4a7554ddd0b91300864e2737bc4c4e4",
+    "semantic_hash": ""
+  },
+  "laravel/database/seeders/CitizenReportSeeder.php": {
+    "mtime": 1792555167.782154,
+    "seen": 1792562983.2498584,
+    "ast_hash": "137e11d409cd72248365a735d3740a8a",
+    "semantic_hash": ""
+  },
+  "laravel/database/seeders/DatabaseSeeder.php": {
+    "mtime": 1792555167.7831602,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0bad88e5e4e72c0753e1ada70ebe4715",
+    "semantic_hash": ""
+  },
+  "laravel/database/seeders/GovernmentOfficeSeeder.php": {
+    "mtime": 1792555167.7831602,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b1f875c93bf3e0ccc1b5c2104c17c6f2",
+    "semantic_hash": ""
+  },
+  "laravel/package.json": {
+    "mtime": 1792555167.7857327,
+    "seen": 1792562983.2498584,
+    "ast_hash": "07d7440dc017382991f9a7bd0151005a",
+    "semantic_hash": ""
+  },
+  "laravel/public/index.php": {
+    "mtime": 1792555167.8299198,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d8eda274115af5fd2aaa8230af329ef7",
+    "semantic_hash": ""
+  },
+  "laravel/public/js/app.js": {
+    "mtime": 1792555167.8309166,
+    "seen": 1792562983.2498584,
+    "ast_hash": "51a096e2c24a8479a2728ddcf9204ec9",
+    "semantic_hash": ""
+  },
+  "laravel/public/js/auth.js": {
+    "mtime": 1792555167.8319137,
+    "seen": 1792562983.2498584,
+    "ast_hash": "739ce329fd91847a8ff880a0c9effc63",
+    "semantic_hash": ""
+  },
+  "laravel/public/js/dashboard.js": {
+    "mtime": 1792555167.8319137,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a8baf9958528239c74d82475546033ea",
+    "semantic_hash": ""
+  },
+  "laravel/public/js/users.js": {
+    "mtime": 1792555167.8319137,
+    "seen": 1792562983.2498584,
+    "ast_hash": "24ebe789a35a54f878d73dea09a8e3ae",
+    "semantic_hash": ""
+  },
+  "laravel/public/js/utils.js": {
+    "mtime": 1792555167.8319137,
+    "seen": 1792562983.2498584,
+    "ast_hash": "209043e9880ffb84d8a6a2d3eeb28d0f",
+    "semantic_hash": ""
+  },
+  "laravel/resources/js/app.js": {
+    "mtime": 1792555167.8495643,
+    "seen": 1792562983.2498584,
+    "ast_hash": "1ccf2b9101110f40ecaab1608a6f91cf",
+    "semantic_hash": ""
+  },
+  "laravel/resources/js/bootstrap.js": {
+    "mtime": 1792555167.8495643,
+    "seen": 1792562983.2498584,
+    "ast_hash": "78f909acc19aea4717eddca5a87c1ba3",
+    "semantic_hash": ""
+  },
+  "laravel/resources/views/t1.php": {
+    "mtime": 1792555167.8814213,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5db188990dfbcf20cf147075ed8ed7b4",
+    "semantic_hash": ""
+  },
+  "laravel/routes/api.php": {
+    "mtime": 1792561967.568377,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3899a8760851179767c7a8c37b53f3d9",
+    "semantic_hash": ""
+  },
+  "laravel/routes/console.php": {
+    "mtime": 1792555167.8824165,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3c6ce2e6d16444282b24a9aa63885563",
+    "semantic_hash": ""
+  },
+  "laravel/routes/web.php": {
+    "mtime": 1792555167.8834138,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b2dba4d2eba711900beb2dcfbafe1fbd",
+    "semantic_hash": ""
+  },
+  "laravel/tests/Feature/ExampleTest.php": {
+    "mtime": 1792555167.9043627,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0f4d91c9c5bbcd4e2f46cf885acb7fb6",
+    "semantic_hash": ""
+  },
+  "laravel/tests/TestCase.php": {
+    "mtime": 1792555167.9043627,
+    "seen": 1792562983.2498584,
+    "ast_hash": "7e567dc27e68d5b57bae16af07f68907",
+    "semantic_hash": ""
+  },
+  "laravel/tests/Unit/ExampleTest.php": {
+    "mtime": 1792555167.9043627,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3f679e9508c834f0ad95943455fcd836",
+    "semantic_hash": ""
+  },
+  "laravel/vite.config.js": {
+    "mtime": 1792555167.9043627,
+    "seen": 1792562983.2498584,
+    "ast_hash": "60c40741a9c5b915a5e5542cfb23bc25",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1792555167.9059525,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6834f0d0c0469627ee620678e7fc5b51",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-030-guest-redirect-admin-login.md": {
+    "mtime": 1792555165.8023417,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ca0ff437a60fd952f6e509be77ad9254",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_10_08_000001_add_approved_status_to_citizen_reports.php": {
+    "mtime": 1792555167.7791998,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e346c6513a90528014ffa8de010b1817",
+    "semantic_hash": ""
+  },
+  "docs/approved-status-flow-changes.md": {
+    "mtime": 1792555165.5245204,
+    "seen": 1792562983.2498584,
+    "ast_hash": "70e413b172fd297c618947e2e9dda6c9",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-031-start-all-boot-script.md": {
+    "mtime": 1792555165.803339,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6b53eb4fff87b6c930ac6827c9f07447",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-08-032-approved-status-flow-fix.md": {
+    "mtime": 1792555165.803339,
+    "seen": 1792562983.2498584,
+    "ast_hash": "804b2c0141fe31b4bad1ff2714d51603",
+    "semantic_hash": ""
+  },
+  "laravel/civilwatch_FINAL.sql": {
+    "mtime": 1792555167.7243464,
+    "seen": 1792562983.2498584,
+    "ast_hash": "53ce168fcbfdf01d10c7910f37cd9b81",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_10_15_000001_add_priority_to_citizen_reports.php": {
+    "mtime": 1792555167.7807078,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b805ac39e96cd4d991bec15fb3286275",
+    "semantic_hash": ""
+  },
+  "IMPORTANT.md": {
+    "mtime": 1792555163.6449049,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c0a71ccd583d63d3606fe193453b46dd",
+    "semantic_hash": ""
+  },
+  "docs/TASKS.md": {
+    "mtime": 1792555165.5235229,
+    "seen": 1792562983.2498584,
+    "ast_hash": "4052061d0a3e812b72ab1de1f71e3d69",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-09-033-graphify-on-pc.md": {
+    "mtime": 1792555165.8043354,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c0bb359d2ad0d38456f041e368c674cb",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-13-033-playwright-required.md": {
+    "mtime": 1792555165.8043354,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ec59e542157ff932a10b4db073da38d5",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-13-034-unisms-sms-task.md": {
+    "mtime": 1792555165.8043354,
+    "seen": 1792562983.2498584,
+    "ast_hash": "dd26479eda5d3791dd3b6ce109cdb89e",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-14-035-office-list-ceo-cenro.md": {
+    "mtime": 1792555165.8043354,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3aface52e78ad91774662375064f664c",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-14-036-assign-office-date-and-form.md": {
+    "mtime": 1792555165.8058443,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a4d7cc7befd17d773b4d8e8e5a475aae",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-14-037-approved-leaves-pending.md": {
+    "mtime": 1792555165.8058443,
+    "seen": 1792562983.2498584,
+    "ast_hash": "9e5fe99afd06ee153443a4918273bd96",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-14-038-remove-playwright.md": {
+    "mtime": 1792555165.806862,
+    "seen": 1792562983.2498584,
+    "ast_hash": "302f55a874e0eea4241cadac688fd263",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-039-graph-first-retrieval-and-icm-memory.md": {
+    "mtime": 1792555165.8078601,
+    "seen": 1792562983.2498584,
+    "ast_hash": "16a9cbb0f5d772631a7d3d7e77387b2b",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-040-gis-map-emoji-marker-to-icon.md": {
+    "mtime": 1792555165.8078601,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3feeef422c35e8033879384c9932c600",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-041-assign-report-cleanup-priority-permissions.md": {
+    "mtime": 1792555165.8180752,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bff19b35c06374ec350e8bed21ae1211",
+    "semantic_hash": ""
+  },
+  "docs/icm/README.md": {
+    "mtime": 1792555165.869886,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e378afda387527c0872e6f1c7fd7bf96",
+    "semantic_hash": ""
+  },
+  "docs/icm/routing/ROUTING.md": {
+    "mtime": 1792555165.869886,
+    "seen": 1792562983.2498584,
+    "ast_hash": "2e0734f73fad96b5fce317b39f72d1fb",
+    "semantic_hash": ""
+  },
+  "docs/memory/README.md": {
+    "mtime": 1792555165.869886,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d278ccceea16e1ec26bc75358061c64c",
+    "semantic_hash": ""
+  },
+  "docs/memory/projects/HUB-CIVILWATCH.md": {
+    "mtime": 1792555165.8723977,
+    "seen": 1792562983.2498584,
+    "ast_hash": "dfafcf976a8ab590cbb68ee13ad4b36a",
+    "semantic_hash": ""
+  },
+  "docs/memory/projects/README.md": {
+    "mtime": 1792555165.8729036,
+    "seen": 1792562983.2498584,
+    "ast_hash": "bed668ecc4fea765b3ad418543f08eae",
+    "semantic_hash": ""
+  },
+  "docs/memory/projects/sessions/2026-10-14-sync.md": {
+    "mtime": 1792555165.8729036,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e4817b49f53305fd2d28b9296dd6da19",
+    "semantic_hash": ""
+  },
+  "docs/memory/resources/zettel-graph-first-retrieval.md": {
+    "mtime": 1792555165.8739052,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f19f7c2dd6caaf3ba087181985d1750b",
+    "semantic_hash": ""
+  },
+  "docs/obsidian-setup.md": {
+    "mtime": 1792555165.8749025,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c96664a5fdbd793f8dc1c578d9e63fbe",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-042-monitoring-report-details-reuse.md": {
+    "mtime": 1792555165.8190734,
+    "seen": 1792562983.2498584,
+    "ast_hash": "d2c95347f26f249f31d1bbcc59683202",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-043-report-view-link-javascript-quoting.md": {
+    "mtime": 1792555165.8200684,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c77185150d944c7c25651c1763e83a94",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-044-report-details-redesign.md": {
+    "mtime": 1792555165.8200684,
+    "seen": 1792562983.2498584,
+    "ast_hash": "72097ada65f9e0b494d76a0780ff75a9",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-045-monitoring-embedded-report-detail.md": {
+    "mtime": 1792555165.8210664,
+    "seen": 1792562983.2498584,
+    "ast_hash": "10d8e4ba8872b2908d76ec9748ae40fd",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-046-monitoring-dedicated-report-detail-page.md": {
+    "mtime": 1792555165.8220632,
+    "seen": 1792562983.2498584,
+    "ast_hash": "be1e24d426c5161812934dfaa8d18850",
+    "semantic_hash": ""
+  },
+  "laravel/public/monitoring-report-details.html": {
+    "mtime": 1792555167.8329105,
+    "seen": 1792562983.2498584,
+    "ast_hash": "af192abbe982effd862d903a236c3543",
+    "semantic_hash": ""
+  },
+  "laravel/database/migrations/2026_10_15_000002_add_address_to_citizens_table.php": {
+    "mtime": 1792555167.7807078,
+    "seen": 1792562983.2498584,
+    "ast_hash": "f6fdb57d81af28ed8ed285c7d6c73148",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-047-reporter-details-and-home-barangay.md": {
+    "mtime": 1792555165.824058,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e0d502f468867f74b7bc627ea86cac96",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-048-registration-full-address.md": {
+    "mtime": 1792555165.825057,
+    "seen": 1792562983.2498584,
+    "ast_hash": "74555a4cfc082d2a686eddb43b09866f",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-049-unify-digos-barangay-list.md": {
+    "mtime": 1792555165.826559,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6fdd8fa435b916d5948761cd75dcb849",
+    "semantic_hash": ""
+  },
+  "docs/PROJECT_CONTEXT.md": {
+    "mtime": 1792555165.5225255,
+    "seen": 1792562983.2498584,
+    "ast_hash": "a891d8370458774780d0ba6736bccaad",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-050-session-start-handoff.md": {
+    "mtime": 1792555165.8275614,
+    "seen": 1792562983.2498584,
+    "ast_hash": "cee0337622a1ee5ac7be6243e50b0731",
+    "semantic_hash": ""
+  },
+  ".opencode/agents/researcher.md": {
+    "mtime": 1792555163.6323965,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6fefec17fd27405bd1fda2719c4aeead",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/recap.md": {
+    "mtime": 1792555163.6333935,
+    "seen": 1792562983.2498584,
+    "ast_hash": "01fb9acb9653607989936aa3ecec10f4",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-051-token-lean-handoff-now-block.md": {
+    "mtime": 1792555165.8275614,
+    "seen": 1792562983.2498584,
+    "ast_hash": "10023913365382e125a0b0a01e7fa89a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-15-052-office-report-details-live-api-reporter-panels.md": {
+    "mtime": 1792555165.8285642,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8fac6c72e38291b2ae94e0cc210722d4",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-053-office-list-pages-live-and-status-post.md": {
+    "mtime": 1792555165.8423085,
+    "seen": 1792562983.2498584,
+    "ast_hash": "697de0c8f3dba58e6855d942a6056a09",
+    "semantic_hash": ""
+  },
+  "CHANGELOG_GIS.md": {
+    "mtime": 1792555163.6439066,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3335d62f52935ad0a86add17dccc9210",
+    "semantic_hash": ""
+  },
+  "CHANGELOG_GIS_ICON.md": {
+    "mtime": 1792555163.6439066,
+    "seen": 1792562983.2498584,
+    "ast_hash": "8ba2038e6201189f519454756148e968",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/theme_toggle.dart": {
+    "mtime": 1792555165.382415,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ffe403492fc997ca767290ad63cb2959",
+    "semantic_hash": ""
+  },
+  "civ-main/test/theme_tokens_test.dart": {
+    "mtime": 1792555165.4844875,
+    "seen": 1792562983.2498584,
+    "ast_hash": "80294f6d9fa34e0e6753bd98967ead95",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-054-dark-mode-toggle-switch.md": {
+    "mtime": 1792555165.8423085,
+    "seen": 1792562983.2498584,
+    "ast_hash": "4e790d83566853f9e59066dee5b9f740",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-055-animated-sun-moon-dark-mode-toggle.md": {
+    "mtime": 1792555165.843305,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b387eb70b7c0c5f7b223aef6f2e4f5e2",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-056-unified-theme-palette-theme-extension.md": {
+    "mtime": 1792555165.8443022,
+    "seen": 1792562983.2498584,
+    "ast_hash": "5d401dc46eb42512fe993eeaa555f7ad",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-057-dark-mode-contrast-home-notifications.md": {
+    "mtime": 1792555165.8478203,
+    "seen": 1792562983.2498584,
+    "ast_hash": "c8174cdc7c41f4171aff298514e009f3",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-058-dark-mode-ink-profile-reports-widgets.md": {
+    "mtime": 1792555165.8508122,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e8949e781642e7f6a37d441a8b2c4da5",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-16-059-record-pre-login-contrast-task.md": {
+    "mtime": 1792555165.851319,
+    "seen": 1792562983.2498584,
+    "ast_hash": "b777ddbe77c135a161e8ff666df5a61d",
+    "semantic_hash": ""
+  },
+  "laravel/app/Services/UniSmsService.php": {
+    "mtime": 1792555167.7134387,
+    "seen": 1792562983.2498584,
+    "ast_hash": "476b8d6f36f3552f534e8760dd95eb78",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-060-pre-login-dark-mode-ink.md": {
+    "mtime": 1792555165.8523216,
+    "seen": 1792562983.2498584,
+    "ast_hash": "fc2d17a89c4c3c6e625008906e37e223",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-061-status-tint-dark-values.md": {
+    "mtime": 1792555165.853854,
+    "seen": 1792562983.2498584,
+    "ast_hash": "dc43215491fad66e1e3241aa266c1daf",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-062-guest-dark-mode-toggle.md": {
+    "mtime": 1792555165.853854,
+    "seen": 1792562983.2498584,
+    "ast_hash": "271f0326ac69a5ab72ff1f21372704d3",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-063-admin-monitoring-details-dark.md": {
+    "mtime": 1792555165.854862,
+    "seen": 1792562983.2498584,
+    "ast_hash": "6655e5a411eab5d310999c32431bbdb1",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-064-register-500-blocked-migrations.md": {
+    "mtime": 1792555165.8668818,
+    "seen": 1792562983.2498584,
+    "ast_hash": "30adce1c9a3693272ad194e5475e0af5",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-065-unisms-otp-integration.md": {
+    "mtime": 1792555165.8668818,
+    "seen": 1792562983.2498584,
+    "ast_hash": "36815677957cef3f03feea329c1ecea9",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-19-066-test-html-bound-otp-verify.md": {
+    "mtime": 1792555165.867885,
+    "seen": 1792562983.2498584,
+    "ast_hash": "e0f8929b542a629b7b6fab272068a248",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-067-registration-otp-wired.md": {
+    "mtime": 1792568083.9127796,
+    "seen": 1792568095.0209014,
+    "ast_hash": "a462014f4eb93b3b72bda3f89cbcce7a",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-068-registration-visual-demo.md": {
+    "mtime": 1792568083.9156303,
+    "seen": 1792568095.0209014,
+    "ast_hash": "ed157d36e77126d6b718bacff631d3b4",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-069-reset-pin-mockup.md": {
+    "mtime": 1792568083.8792553,
+    "seen": 1792568095.0209014,
+    "ast_hash": "92b9bad083f978ae62b325dbd8998605",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-070-real-reset-pin.md": {
+    "mtime": 1792568083.9061968,
+    "seen": 1792568095.0209014,
+    "ast_hash": "fbd78ea98c498284c882a1b1dad09201",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-071-in-app-mock-live-reset.md": {
+    "mtime": 1792568083.916629,
+    "seen": 1792568095.0209014,
+    "ast_hash": "757c76f68fc4c872870b6332aecc20be",
+    "semantic_hash": ""
+  },
+  "laravel/public/register-demo.html": {
+    "mtime": 1792562284.9843132,
+    "seen": 1792562983.2498584,
+    "ast_hash": "ae42a2c1c2bdc8684ea48b037af86cae",
+    "semantic_hash": ""
+  },
+  "laravel/public/reset-demo.html": {
+    "mtime": 1792562141.1038494,
+    "seen": 1792562983.2498584,
+    "ast_hash": "3ddc38fdc7351f23c4bdc67b1ec3333c",
+    "semantic_hash": ""
+  },
+  "laravel/public/test.html": {
+    "mtime": 1792560848.072981,
+    "seen": 1792562983.2498584,
+    "ast_hash": "0b74bc59d705a1650cd526730072f28b",
+    "semantic_hash": ""
+  },
+  "civ-main/lib/widgets/common/debug_mode_toggle.dart": {
+    "mtime": 1792563606.2077003,
+    "seen": 1792564004.0952876,
+    "ast_hash": "cea05f429ecc7b0a6122399535ccb561",
+    "semantic_hash": ""
+  },
+  "docs/changes/2026-10-21-072-mock-skips-otp.md": {
+    "mtime": 1792568083.916629,
+    "seen": 1792568095.0209014,
+    "ast_hash": "24d856601fa282c08c2736888c05e6ea",
+    "semantic_hash": ""
+  }
+}
