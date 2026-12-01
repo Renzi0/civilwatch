@@ -46,7 +46,6 @@ class AppIcons {
   static const IconData canal = Icons.water_damage_rounded;
   static const IconData vegetation = Icons.grass_rounded;
   static const IconData erosion = Icons.terrain_rounded;
-  static const IconData others = Icons.more_horiz_rounded;
 
   // ── UI Actions ────────────────────────────────────────────────────────────
   static const IconData arrowRight = Icons.arrow_forward_ios_rounded;

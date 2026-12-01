@@ -35,6 +35,18 @@ class GovernmentOffice extends Model
         return $this->hasMany(CitizenReport::class, 'assigned_office_id');
     }
 
+    /** Has a staff login role (ceo → CEO, cenro → CENRO)? */
+    public function isStaffed(): bool
+    {
+        return in_array($this->abbreviation, CitizenReport::OFFICE_ROLES, true);
+    }
+
+    /** Can reports be assigned to it? */
+    public function isAssignable(): bool
+    {
+        return $this->is_active && $this->isStaffed();
+    }
+
     // ── Helpers ────────────────────────────────────────────────────────────
 
     /**

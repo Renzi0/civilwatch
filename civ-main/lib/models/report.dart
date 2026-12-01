@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 class IncidentReport {
   final String id;
   final String referenceNumber;
@@ -11,8 +13,8 @@ class IncidentReport {
   final DateTime? resolvedAt;
   final String? imageUrl;       // before photo (citizen submitted)
   final String? afterImageUrl;  // after photo (office uploaded on resolve)
-  final double latitude;
-  final double longitude;
+  final double? latitude;       // null when the reporter gave no location
+  final double? longitude;
   final String? assignedOffice;
   final List<ActivityEntry> activityLog;
 
@@ -34,6 +36,28 @@ class IncidentReport {
     this.assignedOffice,
     required this.activityLog,
   });
+
+  /// Where the report is, or null when its location is unknown. Never replace
+  /// null with a default point: a made-up pin looks like a real location.
+  LatLng? get location {
+    final lat = latitude, lng = longitude;
+    if (lat == null || lng == null) return null;
+    if (!lat.isFinite || !lng.isFinite || lat.abs() > 90 || lng.abs() > 180) {
+      return null;
+    }
+    if (lat == 0 && lng == 0) return null; // "unset" in older data
+    return LatLng(lat, lng);
+  }
+
+  /// 'Barangay Aplaya, Digos City'. [barangay] is always the plain name.
+  String get place => 'Barangay $barangay, Digos City';
+
+  /// The public feed sends 'Barangay X, Digos City', the citizen's own reports
+  /// just 'X'; screens add the rest, so it was shown twice.
+  static String plainBarangay(String value) => value
+      .replaceFirst(RegExp(r'^\s*Barangay\s+', caseSensitive: false), '')
+      .replaceFirst(RegExp(r',\s*Digos City\s*$', caseSensitive: false), '')
+      .trim();
 
   /// All possible statuses in order.
   ///

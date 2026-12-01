@@ -256,6 +256,7 @@
                     user
                 } = json.data;
                 localStorage.setItem('cw_token', token);
+                localStorage.setItem('cw_last_active', String(Date.now()));
                 localStorage.setItem('cw_role', user.role);
                 localStorage.setItem('cw_name', user.name);
                 localStorage.setItem('cw_email', user.email);

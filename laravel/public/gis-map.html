@@ -204,7 +204,7 @@
             var concern = r.concern || r.issue || '-';
             var cat = r.category || r.cat || '';
             var isInfra = cat.toLowerCase().includes('infra');
-            var isInfra = cat.toLowerCase().includes('infra'); var isEnv = cat.toLowerCase().includes('env'); var isOthers = cat.toLowerCase().includes('others'); var categoryIcon = isInfra ? 'construction' : (isEnv ? 'eco' : 'more_horiz');
+            var isInfra = cat.toLowerCase().includes('infra'); var isEnv = cat.toLowerCase().includes('env'); var categoryIcon = isInfra ? 'construction' : (isEnv ? 'eco' : 'more_horiz');
             
             var ref = r.referenceNumber || r.reference_number || String(r.id);
             var barangay = r.barangay || '-';
@@ -283,16 +283,9 @@
             if (!str) return '-';
             var d = new Date(str);
             if (isNaN(d)) return Utils.esc(str);
-            return d.toLocaleDateString('en-PH', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                }) +
+            return Utils.shortDate(d) +
                 '<br><span style="color:var(--gray-400)">' +
-                d.toLocaleTimeString('en-PH', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                }) +
+                Utils.shortTime(d) +
                 '</span>';
         }
 

@@ -93,22 +93,6 @@
 .badge-infra .material-symbols-outlined,
 .badge-env .material-symbols-outlined { font-size: 13px; }
 
-.badge-others {
-  background: #EEF2FF;
-  color: #3730A3;
-  border-color: #C7D2FE;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  border: 1px solid transparent;
-}
-
-.badge-others .material-symbols-outlined { font-size: 13px; }
-
 /* Priority Badges */
 .badge-low {
   background: var(--status-resolved-bg);
@@ -161,6 +145,7 @@
   border-bottom: 2px solid var(--gray-200);
   margin-bottom: 16px;
 }
+@media (max-width: 720px) { .tab-bar { flex-wrap: wrap; } }
 
 .tab-btn {
   padding: 10px 16px;
@@ -218,3 +203,10 @@
 
 .chip .material-symbols-outlined { font-size: 14px; }
 .chip-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* Overdue / possible duplicate */
+.badge-overdue { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+.badge-duplicate { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.badge-overdue, .badge-duplicate { margin-top: 4px; white-space: nowrap; }
+[data-theme="dark"] .badge-overdue { background: rgba(239, 68, 68, 0.15); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+[data-theme="dark"] .badge-duplicate { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border-color: rgba(245, 158, 11, 0.35); }

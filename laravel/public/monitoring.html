@@ -31,7 +31,7 @@
     <style>
         .overview-strip {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 14px;
             margin-bottom: 22px;
         }
@@ -279,7 +279,6 @@
                         <option value="">All Categories</option>
                         <option value="Infrastructure">Infrastructure</option>
                         <option value="Environment">Environmental</option>
-                        <option value="Others">Others</option>
                     </select>
                     <select class="filter-select" id="brgyFilter">
                         <option value="">All Barangays</option>
@@ -321,6 +320,7 @@
                 <!-- Tabs -->
                 <div class="tab-bar">
                     <button class="tab-btn active" data-tab="all" onclick="switchTab(this,'all')">All (<span id="tabAll">—</span>)</button>
+                    <button class="tab-btn" data-tab="overdue" onclick="switchTab(this,'overdue')">Overdue (<span id="tabOverdue">—</span>)</button>
                     <button class="tab-btn" data-tab="Assigned to Office" onclick="switchTab(this,'Assigned to Office')">Assigned (<span id="tabAssigned">—</span>)</button>
                     <button class="tab-btn" data-tab="In Progress" onclick="switchTab(this,'In Progress')">In Progress (<span id="tabInProgress">—</span>)</button>
                     <button class="tab-btn" data-tab="Resolved" onclick="switchTab(this,'Resolved')">Resolved (<span id="tabResolved">—</span>)</button>
@@ -347,7 +347,7 @@
                         </table>
                     </div>
                     <div class="table-footer">
-                        <span class="table-showing" id="showingLabel">Showing 1 to 6 of 36 results</span>
+                        <span class="table-showing" id="showingLabel">Loading…</span>
                         <div style="display:flex;align-items:center;gap:12px;">
                             <div class="pagination" id="pagination"></div>
                             <select class="per-page-select" id="perPageSelect">
@@ -396,7 +396,7 @@
                                 </div>
                                 <div class="rd-summary-item">
                                     <div class="rd-summary-icon"><span class="material-symbols-outlined">calendar_today</span></div>
-                    '<a href="#" class="btn-view" onclick="return openMonitoringReportDetail(\'' + String(r.id).replace(/'/g, "\\'") + '\');">'
+                                    <div><div class="rd-summary-label">Date Submitted</div><div id="summaryDate" class="rd-summary-value">—</div></div>
                                 </div>
                                 <div class="rd-summary-item">
                                     <div class="rd-summary-icon"><span class="material-symbols-outlined">info</span></div>
@@ -408,7 +408,7 @@
                         <article class="rd-card" id="photoCard">
                             <h2>Report Photo</h2>
                             <div class="rd-image-wrap">
-                                <img id="incidentPhoto" class="rd-image" src="" alt="Incident photo" style="display:none" onerror="this.style.display='none'; var p=document.getElementById('photoPlaceholder'); if(p)p.style.display='flex';" />
+                                <img id="incidentPhoto" class="rd-image" alt="Incident photo" style="display:none" onerror="this.style.display='none'; var p=document.getElementById('photoPlaceholder'); if(p)p.style.display='flex';" />
                                 <div id="photoPlaceholder" class="rd-image-placeholder" style="display:none">
                                     <span class="material-symbols-outlined">image</span>
                                     <span>No photo available</span>
@@ -418,7 +418,7 @@
 
                         <article class="rd-card">
                             <h2>Location</h2>
-                            <div class="rd-map-note"><span class="material-symbols-outlined">location_on</span><span id="locationLabel">Digos City</span></div>
+                            <div class="rd-map-note"><span class="material-symbols-outlined">location_on</span><span id="mapLocationLabel">Digos City</span></div>
                             <div id="detailMap" class="rd-map"></div>
                         </article>
 
@@ -494,6 +494,7 @@
                                 <div style="min-width:0;">
                                     <div id="assignedOfficeName" class="rd-info-name">Not yet assigned</div>
                                     <div id="assignedOfficeBadge"></div>
+                                    <div id="assignedOfficeDue" style="margin-top:6px;font-size:12px;color:var(--gray-600);"></div>
                                 </div>
                             </div>
                         </article>
@@ -655,15 +656,8 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                }) +
-                '\n' + d.toLocaleTimeString('en-PH', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
+            return Utils.shortDate(d) +
+                '\n' + Utils.shortTime(d);
         }
 
         function normCategory(c) {
@@ -674,14 +668,17 @@
             return c;
         }
 
+        // The filtered reports that belong to the open tab.
+        function inTab() {
+            return filtered.filter(function(r) {
+                return activeTab === 'all' || (activeTab === 'overdue' ? r.overdueDays > 0 : r.status === activeTab);
+            });
+        }
+
         // ── Render table ──────────────────────────────────────
         function render() {
             var tbody = document.getElementById('monitoringTableBody');
-            var tabData = activeTab === 'all' ?
-                filtered :
-                filtered.filter(function(r) {
-                    return r.status === activeTab;
-                });
+            var tabData = inTab();
 
             var start = (currentPage - 1) * perPage;
             var page = tabData.slice(start, start + perPage);
@@ -728,7 +725,7 @@
                     '<span class="material-symbols-outlined">' + (isInfra ? 'business' : 'eco') + '</span>' +
                     Utils.esc(office) +
                     '</div></td>' +
-                    '<td>' + Utils.statusBadge(status) + '</td>' +
+                    '<td>' + Utils.statusBadge(status) + '<br>' + (Utils.overdueBadge(r.overdueDays) || '<span style="font-size:11px;color:var(--gray-500)">' + Utils.esc(Utils.dueText(r)) + '</span>') + '</td>' +
                     '<td>' +
                     '<div style="font-size:12px;color:var(--gray-700);">' + Utils.esc(updated.split('\n')[0]) + '</div>' +
                     '<div style="font-size:11px;color:var(--gray-400);">' + Utils.esc(updated.split('\n')[1] || '') + '</div>' +
@@ -761,18 +758,17 @@
             }
             var html = '<button class="page-btn" onclick="goPage(' + (currentPage - 1) + ')" ' + (currentPage === 1 ? 'disabled' : '') + '>' +
                 '<span class="material-symbols-outlined">chevron_left</span></button>';
-            for (var i = 1; i <= pages; i++) {
+            Utils.pageNumbers(currentPage, pages).forEach(function(i) {
+                if (!i) { html += '<span class="page-gap">…</span>'; return; }
                 html += '<button class="page-btn ' + (i === currentPage ? 'active' : '') + '" onclick="goPage(' + i + ')">' + i + '</button>';
-            }
+            });
             html += '<button class="page-btn" onclick="goPage(' + (currentPage + 1) + ')" ' + (currentPage === pages ? 'disabled' : '') + '>' +
                 '<span class="material-symbols-outlined">chevron_right</span></button>';
             pg.innerHTML = html;
         }
 
         function goPage(n) {
-            var tabData = activeTab === 'all' ? filtered : filtered.filter(function(r) {
-                return r.status === activeTab;
-            });
+            var tabData = inTab();
             var pages = Math.ceil(tabData.length / perPage);
             if (n < 1 || n > pages) return;
             currentPage = n;
@@ -820,6 +816,7 @@
             document.getElementById('tabResolved').textContent = counts.resolved;
             document.getElementById('tabApproved').textContent = counts.approved;
             document.getElementById('tabPending').textContent = counts.pending;
+            document.getElementById('tabOverdue').textContent = data.filter(function(r) { return r.overdueDays > 0; }).length;
         }
 
         // ── Filters ───────────────────────────────────────────
@@ -981,19 +978,13 @@
             // Skeleton only on the first load (not on the 30 s refresh)
             if (!allReports.length) Skeleton.injectTableRows('monitoringTableBody', 6, 7);
             try {
-                var json = await Api.get('/api/admin/citizen-reports', {
-                    status: '', // load all — tabs/overview filter client-side
-                    limit: 500
-                });
-                if (!json || !json.success) throw new Error('API error');
-                allReports = (json.data && json.data.data) ? json.data.data : (json.data || []);
+                // Load all — tabs/overview filter client-side
+                allReports = await Utils.fetchAllReports();
                 updateStats(allReports);
                 // Re-apply the active search / filters / tab and keep the current page
                 var prevPage = currentPage;
                 applyFilter();
-                var tabLen = activeTab === 'all' ? filtered.length : filtered.filter(function(r) {
-                    return r.status === activeTab;
-                }).length;
+                var tabLen = inTab().length;
                 currentPage = Math.min(prevPage, Math.max(1, Math.ceil(tabLen / perPage)));
                 render();
             } catch (e) {
@@ -1006,6 +997,9 @@
         }
 
         // ── Boot ──────────────────────────────────────────────
+        // monitoring.html?tab=overdue opens that tab.
+        if (Utils.getParam('tab') === 'overdue') switchTab(document.querySelector('[data-tab="overdue"]'), 'overdue');
+
         loadReports().then(function() {
             var updateId = sessionStorage.getItem('monitoring:updateId');
             var updateRef = sessionStorage.getItem('monitoring:updateRef');
@@ -1061,8 +1055,8 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', { month:'short', day:'numeric', year:'numeric' }) +
-                ' · ' + d.toLocaleTimeString('en-PH', { hour:'2-digit', minute:'2-digit' });
+            return Utils.shortDate(d) +
+                ' · ' + Utils.shortTime(d);
         }
 
         function rdNormCategory(c) {
@@ -1161,6 +1155,8 @@
             var desc = r.description || '—';
             var lat = parseFloat(r.latitude || r.lat) || 6.7498;
             var lng = parseFloat(r.longitude || r.lng) || 125.3572;
+            // Without coordinates the map only shows the city: no pin.
+            var hasLocation = r.latitude != null && r.longitude != null;
             var photo = r.imageUrl || r.photo_url || null;
             var date = rdFmtDate(r.submittedAt || r.created_at || '—');
             var office = (r.assignedOffice && typeof r.assignedOffice === 'object') ? r.assignedOffice.name : (r.assignedOffice || null);
@@ -1171,6 +1167,8 @@
             document.getElementById('statusBadge').innerHTML = Utils.statusBadge(status);
             document.getElementById('submittedAt').textContent = date;
             document.getElementById('locationLabel').textContent = barangay + ', Digos City';
+            document.getElementById('mapLocationLabel').textContent = barangay + ', Digos City'
+                + (hasLocation ? '' : ' (exact location not provided)');
 
             document.getElementById('summaryCategory').innerHTML = Utils.categoryBadge(cat);
             document.getElementById('summaryLocation').textContent = barangay;
@@ -1196,6 +1194,7 @@
 
             document.getElementById('assignedOfficeName').textContent = office || 'Not yet assigned';
             document.getElementById('assignedOfficeBadge').innerHTML = Utils.statusBadge(office ? status : 'Pending Validation');
+            document.getElementById('assignedOfficeDue').innerHTML = Utils.esc(Utils.dueText(r)) + (r.overdueDays > 0 ? '<br>' + Utils.overdueBadge(r.overdueDays) : '');
 
             var imgEl = document.getElementById('incidentPhoto');
             var phEl = document.getElementById('photoPlaceholder');
@@ -1259,7 +1258,7 @@
                 iconSize:[26,26], iconAnchor:[13,13]
             });
             detailMap.eachLayer(function(layer){ if (layer instanceof L.Marker) detailMap.removeLayer(layer); });
-            L.marker([lat, lng], { icon: pinIcon }).addTo(detailMap).bindPopup('<strong>'+Utils.esc(concern)+'</strong><br>'+Utils.esc(barangay)).openPopup();
+            if (hasLocation) L.marker([lat, lng], { icon: pinIcon }).addTo(detailMap).bindPopup('<strong>'+Utils.esc(concern)+'</strong><br>'+Utils.esc(barangay)).openPopup();
             setTimeout(function() { if (detailMap) detailMap.invalidateSize(); }, 150);
 
             var workflowActions = document.getElementById('workflowActions');

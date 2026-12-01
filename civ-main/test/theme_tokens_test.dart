@@ -56,7 +56,7 @@ void main() {
     );
     // Accent hues come from AppColors in both themes.
     expect(AppPalette.light.statusColor('resolved'), AppColors.statusResolved);
-    expect(AppPalette.dark.categoryColor('others'), AppColors.statusSubmitted);
+    expect(AppPalette.dark.categoryColor('environment'), AppColors.environment);
   });
 
   test(

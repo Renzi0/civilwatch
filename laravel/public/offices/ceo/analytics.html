@@ -59,7 +59,7 @@
         <div class="analytics-controls">
           <div class="date-filter">
             <span class="material-symbols-outlined">calendar_today</span>
-            May 1, 2026 – May 21, 2026
+            All dates
           </div>
           <div class="toggle-group">
             <button class="toggle-btn active" id="weeklyBtn" onclick="setMode('weekly',this)">Weekly</button>
@@ -196,6 +196,14 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:20px;">
+        <div class="chart-header">
+          <div><div class="chart-title">Office performance</div><div class="chart-subtitle" id="performanceNote">&nbsp;</div></div>
+          <a class="btn btn-secondary" href="/print-report.html"><span class="material-symbols-outlined">print</span> Print report</a>
+        </div>
+        <div class="da-table-scroll" id="performance">Loading…</div>
       </div>
 
       <div class="analytics-note">
@@ -422,6 +430,8 @@ function setMode(mode, btn) {
 
 // Show zeros (not sample numbers) until the data arrives.
 document.querySelectorAll('.summary-val').forEach(el => { el.textContent = '—'; });
+
+Utils.loadPerformance();
 
 (async function loadAnalytics() {
   const res = await Utils.fetchOfficeReports();

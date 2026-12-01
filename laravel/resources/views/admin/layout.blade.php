@@ -86,7 +86,6 @@
         .badge-rejected    { background:var(--danger-bg);  color:var(--danger); }
         .badge-infra       { background:#E8F4FD; color:#1565C0; }
         .badge-env         { background:#E8F5E9; color:#2E7D32; }
-        .badge-others      { background:var(--gray-100); color:var(--gray-600); }
 
         /* ── Buttons ── */
         .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600; border:none; cursor:pointer; text-decoration:none; transition:.15s; }

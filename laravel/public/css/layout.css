@@ -6,6 +6,7 @@
 
 .main-area {
   flex: 1;
+  min-width: 0; /* let wide tables scroll inside the page instead of widening it */
   margin-left: var(--sidebar-width);
   display: flex;
   flex-direction: column;

@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../core/constants/api_constants.dart';
 import '../core/network/api_client.dart';
 import '../models/report.dart';
+import '../core/utils/helpers.dart';
 
 /// Handles all report API calls against the Laravel backend.
 class ReportService {
@@ -141,19 +142,15 @@ class ReportService {
       category: d['category'] as String? ?? 'Infrastructure',
       issue: d['issue'] as String? ?? d['concern'] as String? ?? '',
       description: d['description'] as String? ?? '',
-      barangay: d['barangay'] as String? ?? '',
+      barangay: IncidentReport.plainBarangay(d['barangay'] as String? ?? ''),
       status: d['status'] as String? ?? 'Submitted',
       severity: d['severity'] as String? ?? 'Moderate',
-      submittedAt: d['submittedAt'] != null
-          ? DateTime.tryParse(d['submittedAt'] as String) ?? DateTime.now()
-          : DateTime.now(),
-      resolvedAt: d['resolvedAt'] != null
-          ? DateTime.tryParse(d['resolvedAt'] as String)
-          : null,
+      submittedAt: AppHelpers.parseServerDate(d['submittedAt']) ?? DateTime.now(),
+      resolvedAt: AppHelpers.parseServerDate(d['resolvedAt']),
       imageUrl: d['imageUrl'] as String?,
       afterImageUrl: d['afterImageUrl'] as String?,
-      latitude: (d['latitude'] as num?)?.toDouble() ?? 6.7498,
-      longitude: (d['longitude'] as num?)?.toDouble() ?? 125.3572,
+      latitude: (d['latitude'] as num?)?.toDouble(),
+      longitude: (d['longitude'] as num?)?.toDouble(),
       assignedOffice: d['assignedOffice'] as String?,
       activityLog: activityLog,
     );
@@ -163,9 +160,7 @@ class ReportService {
     return ActivityEntry(
       title: d['title'] as String? ?? '',
       description: d['description'] as String? ?? '',
-      timestamp: d['timestamp'] != null
-          ? DateTime.tryParse(d['timestamp'] as String) ?? DateTime.now()
-          : DateTime.now(),
+      timestamp: AppHelpers.parseServerDate(d['timestamp']) ?? DateTime.now(),
       status: d['status'] as String? ?? '',
     );
   }

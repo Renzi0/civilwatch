@@ -26,7 +26,6 @@
         <option value="">All Categories</option>
         <option value="Infrastructure">Infrastructure</option>
         <option value="Environment">Environment</option>
-        <option value="Others">Others</option>
     </select>
 </div>
 
@@ -55,7 +54,6 @@ const statusColors = {
 const categoryColors = {
     'Infrastructure': '#1565C0',
     'Environment':    '#2E7D32',
-    'Others':         '#666',
 };
 
 let markers = [];

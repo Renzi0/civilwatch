@@ -68,6 +68,13 @@ return [
     'timezone' => 'UTC',
 
     /*
+    | Calendar used to decide which DAY / week / month a report belongs to.
+    | Timestamps stay stored in UTC; without this, everything submitted before
+    | 8:00 AM Philippine time was counted on the previous day.
+    */
+    'report_timezone' => env('REPORT_TIMEZONE', 'Asia/Manila'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------

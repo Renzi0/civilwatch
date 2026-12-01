@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use App\Models\AuditLog;
 use App\Models\CitizenReport;
 use App\Models\GovernmentOffice;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,8 @@ class AdminWebController extends Controller
 
         // Map password → password_hash field via Auth
         if (! Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
+            AuditLog::record('failed', 'Failed sign-in for ' . $credentials['email']);
+
             return back()->withErrors(['email' => 'Invalid email or password.'])->withInput();
         }
 
@@ -40,6 +43,7 @@ class AdminWebController extends Controller
         }
 
         Auth::user()->update(['last_login_at' => now()]);
+        AuditLog::record('login', 'Signed in', Auth::user());
         $request->session()->regenerate();
 
         return redirect()->route('admin.dashboard');
@@ -47,6 +51,7 @@ class AdminWebController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        AuditLog::record('logout', 'Signed out', Auth::user());
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -105,7 +110,8 @@ class AdminWebController extends Controller
         $report  = CitizenReport::with(['citizen', 'assignedOffice', 'activities'])
             ->visibleTo($request->user())
             ->findOrFail($id);
-        $offices = GovernmentOffice::where('is_active', true)->orderBy('name')->get();
+        // Reports sent to an office without a staff login would be stuck there.
+        $offices = GovernmentOffice::where('is_active', true)->whereIn('abbreviation', CitizenReport::OFFICE_ROLES)->orderBy('name')->get();
         return view('admin.citizen-reports.show', compact('report', 'offices'));
     }
 
@@ -120,6 +126,7 @@ class AdminWebController extends Controller
         } catch (\InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }
+        AuditLog::recordStatus($report);
         return back()->with('success', 'Report approved and published to community map.');
     }
 
@@ -134,6 +141,9 @@ class AdminWebController extends Controller
             return back()->with('error', 'This report is already assigned to an office.');
         }
         $office = GovernmentOffice::findOrFail($request->office_id);
+        if (! $office->isAssignable()) {
+            return back()->with('error', 'That office cannot receive reports (inactive, or it has no staff login).');
+        }
         try {
             // Office + status in one locked write (see CitizenReport::transitionTo).
             $report->transitionTo(CitizenReport::STATUS_ASSIGNED, null, $office->name, [
@@ -142,6 +152,7 @@ class AdminWebController extends Controller
         } catch (\InvalidArgumentException $e) {
             return back()->with('error', 'This report was changed by someone else. Please reload it.');
         }
+        AuditLog::record('assign', "Assigned report {$report->reference_number} to {$office->abbreviation}");
         return back()->with('success', "Report assigned to {$office->name}.");
     }
 
@@ -166,7 +177,9 @@ class AdminWebController extends Controller
         }
 
         try {
-            $report->transitionTo($request->status, $request->description);
+            if ($report->transitionTo($request->status, $request->description)) {
+                AuditLog::recordStatus($report);
+            }
         } catch (\InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }

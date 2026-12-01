@@ -212,7 +212,7 @@ class _StatusUpdateBody extends StatelessWidget {
                               const SizedBox(width: 3),
                               Expanded(
                                 child: Text(
-                                    'Barangay ${report.barangay}, Digos City',
+                                    report.place,
                                     style: GoogleFonts.inter(
                                         fontSize: 10,
                                         color: context.c.textSecondary)),
@@ -464,34 +464,36 @@ class _StatusUpdateBody extends StatelessWidget {
             const SizedBox(height: 14),
 
             // ── View on Map ───────────────────────────────────────────
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton.icon(
-                onPressed: () => Navigator.pushNamed(
-                    context, AppRoutes.privateMap,
-                    arguments: {'reportId': report.id}),
-                icon: const Icon(Icons.map_rounded, size: 20),
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('View on Map'),
-                    const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward_rounded, size: 16),
-                  ],
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.navy,
-                  foregroundColor: AppColors.onAccent,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
-                  elevation: 0,
-                  textStyle: GoogleFonts.inter(
-                      fontSize: 15, fontWeight: FontWeight.w700),
+            if (report.location != null) ...[
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.pushNamed(
+                      context, AppRoutes.privateMap,
+                      arguments: {'reportId': report.id}),
+                  icon: const Icon(Icons.map_rounded, size: 20),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('View on Map'),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward_rounded, size: 16),
+                    ],
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.navy,
+                    foregroundColor: AppColors.onAccent,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                    elevation: 0,
+                    textStyle: GoogleFonts.inter(
+                        fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
+            ],
 
             const SizedBox(height: 24),
           ],

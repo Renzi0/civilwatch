@@ -127,7 +127,7 @@
         </div>
         <div class="dashboard-date">
           <span class="material-symbols-outlined">calendar_today</span>
-          <span id="dateRange">May 15, 2026 – May 21, 2026</span>
+          <span id="dateRange">—</span>
           <span class="material-symbols-outlined" style="font-size:14px;">expand_more</span>
         </div>
       </div>
@@ -269,7 +269,7 @@ function renderDashboard(reports) {
   document.getElementById('recentList').innerHTML = recent.length ? recent.map(r => `
   <div class="recent-report-item" onclick="location.href=${Utils.jsArg('report-details.html?ref=' + encodeURIComponent(r.ref))}">
     <img class="recent-report-thumb"
-         src="${Utils.safeUrl(r.imageUrl || getPhotoUrl(r.issue))}"
+         src="${Utils.photoSrc(r.imageUrl)}"
          onerror="this.style.background='var(--gray-200)';this.removeAttribute('src')"
          alt="${Utils.esc(r.issue)}" />
     <div class="recent-report-info">

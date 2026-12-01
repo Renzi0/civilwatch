@@ -221,8 +221,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
         return infrastructureBg;
       case 'environment':
         return environmentBg;
-      case 'others':
-        return statusSubmittedBg;
       default:
         return background;
     }
@@ -257,8 +255,6 @@ class AppPalette extends ThemeExtension<AppPalette> {
         return AppColors.infrastructure;
       case 'environment':
         return AppColors.environment;
-      case 'others':
-        return AppColors.statusSubmitted;
       default:
         return textSecondary;
     }

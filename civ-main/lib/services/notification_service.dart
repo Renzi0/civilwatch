@@ -1,6 +1,7 @@
 import '../core/constants/api_constants.dart';
 import '../core/network/api_client.dart';
 import '../models/notification_model.dart';
+import '../core/utils/helpers.dart';
 
 /// Handles all notification API calls against the Laravel backend.
 class NotificationService {
@@ -59,9 +60,7 @@ class NotificationService {
       message: d['message'] as String? ?? '',
       referenceNumber: d['referenceNumber'] as String? ?? '',
       status: d['status'] as String? ?? '',
-      timestamp: d['createdAt'] != null
-          ? DateTime.tryParse(d['createdAt'] as String) ?? DateTime.now()
-          : DateTime.now(),
+      timestamp: AppHelpers.parseServerDate(d['createdAt']) ?? DateTime.now(),
       isRead: d['isRead'] as bool? ?? false,
     );
   }

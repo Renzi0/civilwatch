@@ -79,6 +79,9 @@ class ApiConstants {
   // ── Mobile Announcements ─────────────────────────────────────────────────
   static String get announcements => '$baseUrl/mobile/announcements';
 
+  // ── Report categories (managed on the admin Settings page) ───────────────
+  static String get concerns => '$baseUrl/mobile/concerns';
+
   // ── HTTP headers ──────────────────────────────────────────────────────────
   static Map<String, String> jsonHeaders([String? token]) => {
     'Content-Type': 'application/json',

@@ -13,7 +13,7 @@
         </select>
         <select name="category" onchange="this.form.submit()">
             <option value="">All Categories</option>
-            @foreach(['Infrastructure','Environment','Others'] as $c)
+            @foreach(\App\Models\CitizenReport::CATEGORIES as $c)
                 <option value="{{ $c }}" {{ request('category') === $c ? 'selected' : '' }}>{{ $c }}</option>
             @endforeach
         </select>
@@ -60,7 +60,7 @@
                         @elseif($report->category === 'Environment')
                             <span class="badge badge-env">{{ $report->category }}</span>
                         @else
-                            <span class="badge badge-others">{{ $report->category }}</span>
+                            <span class="badge">{{ $report->category }}</span>
                         @endif
                     </td>
                     <td>{{ $report->concern }}</td>

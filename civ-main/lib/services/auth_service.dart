@@ -1,6 +1,7 @@
 import '../core/constants/api_constants.dart';
 import '../core/network/api_client.dart';
 import '../models/user.dart';
+import '../core/utils/helpers.dart';
 
 /// Handles all citizen authentication against the Laravel backend.
 ///
@@ -281,9 +282,7 @@ class AuthService {
       fullName: data['fullName'] as String? ?? '',
       phoneNumber: data['phoneNumber'] as String? ?? '',
       barangay: data['barangay'] as String? ?? '',
-      joinedDate: data['joinedDate'] != null
-          ? DateTime.tryParse(data['joinedDate'] as String) ?? DateTime.now()
-          : DateTime.now(),
+      joinedDate: AppHelpers.parseServerDate(data['joinedDate']) ?? DateTime.now(),
       totalReports: (data['totalReports'] as num?)?.toInt() ?? 0,
       resolvedReports: (data['resolvedReports'] as num?)?.toInt() ?? 0,
       avatarUrl: data['avatarUrl'] as String?,

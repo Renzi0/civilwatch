@@ -29,8 +29,10 @@ class CitizenReport extends Model
         'severity',
         'priority',
         'photo_url',
+        'after_photo_url',
         'status',
         'assigned_office_id',
+        'assigned_at',
         'resolved_at',
         'is_public',
     ];
@@ -41,6 +43,7 @@ class CitizenReport extends Model
             'lat'         => 'float',
             'lng'         => 'float',
             'is_public'   => 'boolean',
+            'assigned_at' => 'datetime',
             'resolved_at' => 'datetime',
             'created_at'  => 'datetime',
             'updated_at'  => 'datetime',
@@ -91,6 +94,25 @@ class CitizenReport extends Model
         self::STATUS_RESOLVED           => [],
         self::STATUS_REJECTED           => [],
     ];
+
+    /** Status → the Settings switch that controls its citizen notification. */
+    const NOTIFY_SETTINGS = [
+        self::STATUS_PENDING_VALIDATION => 'notify_pending',
+        self::STATUS_APPROVED           => 'notify_validated',
+        self::STATUS_REJECTED           => 'notify_validated',
+        self::STATUS_ASSIGNED           => 'notify_assigned',
+        self::STATUS_IN_PROGRESS        => 'notify_in_progress',
+        self::STATUS_RESOLVED           => 'notify_resolved',
+    ];
+
+    /** The only report categories: CEO handles the first, CENRO the second. */
+    const CATEGORIES = ['Infrastructure', 'Environment'];
+
+    /** Statuses in which an office still has work to do. */
+    const OFFICE_OPEN_STATUSES = [self::STATUS_ASSIGNED, self::STATUS_IN_PROGRESS];
+
+    /** Same concern within this distance = possible duplicate. */
+    const DUPLICATE_RADIUS_M = 100;
 
     /** Office role → government_offices.abbreviation. */
     const OFFICE_ROLES = ['ceo' => 'CEO', 'cenro' => 'CENRO'];
@@ -168,6 +190,85 @@ class CitizenReport extends Model
             'resolved'           => $get(self::STATUS_RESOLVED),
             'rejected'           => $get(self::STATUS_REJECTED),
         ];
+    }
+
+    // ── Target time (Settings → General) ───────────────────────────────────
+
+    /**
+     * End of the due day in Philippine time: assigned on the 1st with a target
+     * of 7 days = due on the 8th, until midnight.
+     *
+     * @param array{High: int, Medium: int, Low: int} $targets Setting::targetDays()
+     */
+    public function dueAt(array $targets): ?\Carbon\CarbonInterface
+    {
+        return $this->assigned_at?->copy()
+            ->timezone(config('app.report_timezone', 'Asia/Manila'))
+            ->addDays($targets[$this->priority] ?? $targets['Medium'])
+            ->endOfDay();
+    }
+
+    /** Calendar days past the due day; 0 when not overdue. */
+    public function overdueDays(array $targets): int
+    {
+        $due = $this->dueAt($targets);
+        if (! $due || ! in_array($this->status, self::OFFICE_OPEN_STATUSES, true) || $due->gte(now())) {
+            return 0;
+        }
+
+        return (int) round($due->copy()->startOfDay()->diffInDays(now($due->getTimezone())->startOfDay()));
+    }
+
+    // ── Possible duplicates ────────────────────────────────────────────────
+
+    public function hasLocation(): bool
+    {
+        return $this->lat !== null && $this->lng !== null && ! ($this->lat == 0 && $this->lng == 0);
+    }
+
+    /** Distance in metres (haversine). Both reports need a location. */
+    public function metresTo(self $other): float
+    {
+        [$a, $b] = [deg2rad($this->lat), deg2rad($other->lat)];
+        $h = sin(($b - $a) / 2) ** 2 + cos($a) * cos($b) * sin(deg2rad($other->lng - $this->lng) / 2) ** 2;
+
+        return 2 * 6371000 * asin(min(1, sqrt($h)));
+    }
+
+    public function isSimilarTo(self $other): bool
+    {
+        return $this->category === $other->category
+            && mb_strtolower(trim($this->concern)) === mb_strtolower(trim($other->concern))
+            && $this->metresTo($other) <= self::DUPLICATE_RADIUS_M;
+    }
+
+    /**
+     * Unfinished reports of the same concern close to this one, nearest first.
+     *
+     * @return \Illuminate\Support\Collection<int, array{report: self, distance: int}>
+     */
+    public function possibleDuplicates(): \Illuminate\Support\Collection
+    {
+        if (! $this->hasLocation()) {
+            return collect();
+        }
+
+        // A box slightly larger than the radius keeps the query small; the
+        // exact distance is checked below.
+        $dLat = self::DUPLICATE_RADIUS_M / 110000;
+        $dLng = $dLat / max(0.01, cos(deg2rad($this->lat)));
+
+        return static::with('assignedOffice')
+            ->whereKeyNot($this->getKey())
+            ->where('category', $this->category)
+            ->whereNotIn('status', [self::STATUS_RESOLVED, self::STATUS_REJECTED])
+            ->whereBetween('lat', [$this->lat - $dLat, $this->lat + $dLat])
+            ->whereBetween('lng', [$this->lng - $dLng, $this->lng + $dLng])
+            ->get()
+            ->filter(fn (self $o) => $o->hasLocation() && $this->isSimilarTo($o))
+            ->map(fn (self $o) => ['report' => $o, 'distance' => (int) round($this->metresTo($o))])
+            ->sortBy('distance')
+            ->values();
     }
 
     // ── Relationships ──────────────────────────────────────────────────────
@@ -278,6 +379,9 @@ class CitizenReport extends Model
                 $updates['is_public'] = false;
             }
             $updates['resolved_at'] = $newStatus === self::STATUS_RESOLVED ? now() : null;
+            if ($newStatus === self::STATUS_ASSIGNED) {
+                $updates['assigned_at'] = now();
+            }
 
             $this->forceFill($updates)->save();
 
@@ -290,6 +394,11 @@ class CitizenReport extends Model
                 'description'       => $desc,
                 'status'            => $newStatus,
             ]);
+
+            $switch = self::NOTIFY_SETTINGS[$newStatus] ?? null;
+            if ($switch !== null && ! Setting::value($switch)) {
+                return true; // this notification is turned off in Settings
+            }
 
             CitizenNotification::send(
                 citizenId:       $this->citizen_id,
@@ -354,7 +463,9 @@ class CitizenReport extends Model
             'priority'        => $this->priority ?? 'Medium',
             'submittedAt'     => $this->created_at?->toIso8601String(),
             'resolvedAt'      => $this->resolved_at?->toIso8601String(),
+            'updatedAt'       => $this->updated_at?->toIso8601String(),
             'imageUrl'        => $this->photo_url,
+            'afterImageUrl'   => $this->after_photo_url,
             'latitude'        => $this->lat,
             'longitude'       => $this->lng,
             'assignedOffice'  => $this->assignedOffice?->name,
@@ -374,6 +485,22 @@ class CitizenReport extends Model
                 'city'        => $this->citizen->city,
                 'province'    => $this->citizen->province,
             ] : null,
+        ];
+    }
+
+    /**
+     * What the panel receives: toApiArray() plus internal details. Never send
+     * this to the citizen app.
+     */
+    public function toStaffArray(?array $targets = null): array
+    {
+        $targets ??= Setting::targetDays();
+
+        return $this->toApiArray() + [
+            'assignmentNote' => $this->assignment_note,
+            'assignedAt'     => $this->assigned_at?->toIso8601String(),
+            'dueAt'          => $this->dueAt($targets)?->toIso8601String(),
+            'overdueDays'    => $this->overdueDays($targets),
         ];
     }
 }

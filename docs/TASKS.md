@@ -30,7 +30,8 @@ Running list of planned work. Nothing here is done unless its box is checked.
         a CENRO test user `cenro@civilwatch.ph` was created, with passwords in
         `SEED_CEO_PASSWORD` / `SEED_CENRO_PASSWORD`. The test citizen still has
         the old PIN there, and other databases still have every old password.
-- [ ] **Flutter:** none of the Flutter changes have been compiled. Run
+- [ ] **Flutter:** (2026-12-01, 091: pub get, analyze, tests and the web build now pass;
+      the Android build and device test below are still open.) Run
       `flutter pub get` (076–079 changed pubspec, so this regenerates the lock
       file and the plugin registrants), then `flutter analyze`, a rebuild, and a
       device test of login, registration (it now needs the OTP

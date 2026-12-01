@@ -555,6 +555,35 @@
         [data-theme="dark"] .btn-three-dot:hover {
             background: var(--gray-100);
         }
+
+        .user-menu {
+            position: fixed;
+            z-index: 1000;
+            min-width: 170px;
+            padding: 6px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .user-menu button {
+            display: block;
+            width: 100%;
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: none;
+            color: var(--gray-800);
+            font: inherit;
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .user-menu button:hover, .user-menu button:focus-visible { background: var(--gray-100); }
+        .perms summary { cursor: pointer; }
+        .perms ul { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.6; color: var(--gray-600); }
     </style>
 </head>
 
@@ -915,7 +944,7 @@
             <button class="btn-view" onclick="event.stopPropagation();openPanel(${i})">
               <span class="material-symbols-outlined">visibility</span> View
             </button>
-            <button class="btn-three-dot" onclick="event.stopPropagation();Utils.showToast('More actions for '+ (filtered[${i}].name || usersData[${i}].name),'info')">
+            <button class="btn-three-dot" aria-label="More actions for ${Utils.esc(u.name)}" onclick="event.stopPropagation();openUserMenu(this, ${usersData.indexOf(u)})">
               <span class="material-symbols-outlined">more_vert</span>
             </button>
           </div>
@@ -923,17 +952,13 @@
       </tr>
     `;
             }).join('');
-            document.getElementById('showingLabel').textContent = `Showing 1 to ${filtered.length} of ${filtered.length} users`;
+            document.getElementById('showingLabel').textContent = `Showing ${filtered.length} of ${usersData.length} users`;
             renderPagination();
         }
 
+        // Every user is listed on one page, so there is nothing to page through.
         function renderPagination() {
-            document.getElementById('pagination').innerHTML = `
-    <button class="page-btn"><span class="material-symbols-outlined">chevron_left</span></button>
-    <button class="page-btn active">1</button>
-    <button class="page-btn">2</button>
-    <button class="page-btn"><span class="material-symbols-outlined">chevron_right</span></button>
-  `;
+            document.getElementById('pagination').innerHTML = '';
         }
 
         // ── Details panel ────────────────────────────────────────────
@@ -998,7 +1023,7 @@
       <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">
         ${u.role === 'Administrator' ? 'Full access to all system features and settings.' : 'Limited access to assigned office reports only.'}
       </div>
-      <span class="perms-link">View Permissions <span class="material-symbols-outlined">chevron_right</span></span>
+      <details class="perms"><summary class="perms-link">View Permissions</summary><ul>${permissionsFor(u).map(p => `<li>${p}</li>`).join('')}</ul></details>
     </div>
 
     <div class="panel-section">
@@ -1014,7 +1039,7 @@
 
     <div class="panel-actions">
       <div class="panel-action-row">
-        <button class="btn btn-secondary" style="font-size:13px;" onclick="Utils.showToast('Edit user feature coming soon','info')">
+        <button class="btn btn-secondary" style="font-size:13px;" onclick="editUser(${idx})">
           <span class="material-symbols-outlined">edit</span> Edit User
         </button>
         <button class="btn btn-secondary" style="font-size:13px;" onclick="resetUserPassword(${idx})">
@@ -1129,18 +1154,77 @@
         async function resetUserPassword(idx) {
             const u = usersData[idx];
             if (!u || u.id === '—') return;
-            const pw = prompt(`Enter a new password for ${u.name} (at least 8 characters):`);
-            if (pw === null) return; // cancelled
-            if (pw.length < 8) return Utils.showToast('Password must be at least 8 characters.', 'error');
-            const json = await Api.action('PUT', '/api/users/' + encodeURIComponent(u.id), { password: pw }, {
-                loading: 'Resetting password…',
-                errorTitle: 'Password Reset Failed',
+            CwForm.open({
+                title: 'Reset password for ' + u.name,
+                submit: 'Reset password',
+                fields: [{ name: 'password', label: 'New password', type: 'password', required: true, maxlength: 200,
+                    autocomplete: 'new-password', help: 'The user is signed out everywhere. Share the new password with them securely.' }],
+                onSubmit: v => Api.put('/api/users/' + encodeURIComponent(u.id), v),
+                onDone: loadUsers,
             });
-            if (json && json.success) {
-                Utils.showToast('Password updated. Share it with the user securely.', 'success');
-                loadUsers();
-            }
         }
+
+        // PUT /api/users/{id} — the server refuses changes that would leave no
+        // administrator, and signs the user out when their role changes.
+        function editUser(idx) {
+            const u = usersData[idx];
+            if (!u || u.id === '—') return;
+            const offices = { ceo: 'City Engineering Office', cenro: 'CENRO', super_admin: 'TAPIK Digos' };
+            CwForm.open({
+                title: 'Edit user',
+                fields: [
+                    { name: 'name', label: 'Name', value: u.name, required: true, maxlength: 120 },
+                    { name: 'email', label: 'Email', type: 'email', value: u.email, required: true, maxlength: 191 },
+                    { name: 'role', label: 'Role', type: 'select', value: u.roleKey, help: 'Changing the role signs the user out.',
+                        options: [['ceo', 'CEO staff'], ['cenro', 'CENRO staff'], ['super_admin', 'Administrator']] },
+                ],
+                onSubmit: v => Api.put('/api/users/' + encodeURIComponent(u.id),
+                    v.role === u.roleKey ? v : { ...v, office: offices[v.role] }),
+                onDone: () => { closePanel(); loadUsers(); },
+            });
+        }
+
+        // What the server actually allows (routes/api.php).
+        function permissionsFor(u) {
+            return u.roleKey === 'super_admin' ?
+                ['See every report', 'Approve, reject and assign reports', 'Update any report status', 'Manage users, offices, categories and settings', 'View analytics and system logs, export data'] :
+                ['See reports assigned to their own office', 'Move them to In Progress or Resolved', 'Set priority and upload after photos', 'View their own office analytics'];
+        }
+
+        // ── Three-dot menu ───────────────────────────────────────────
+        function openUserMenu(btn, idx) {
+            closeUserMenu();
+            const u = usersData[idx];
+            const menu = document.createElement('div');
+            menu.className = 'user-menu';
+            menu.setAttribute('role', 'menu');
+            [['View details', () => openPanelFor(idx)], ['Edit user', () => editUser(idx)], ['Reset password', () => resetUserPassword(idx)],
+                [u.status === 'Active' ? 'Deactivate user' : 'Activate user', () => toggleUserActive(idx)]].forEach(([label, run]) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'menuitem');
+                b.textContent = label;
+                b.addEventListener('click', e => { e.stopPropagation(); closeUserMenu(); run(); });
+                menu.appendChild(b);
+            });
+            document.body.appendChild(menu);
+            // Fixed position, so the table's scroll area cannot cut it off.
+            const r = btn.getBoundingClientRect();
+            menu.style.left = Math.max(8, r.right - menu.offsetWidth) + 'px';
+            menu.style.top = (r.bottom + menu.offsetHeight + 8 > innerHeight ? r.top - menu.offsetHeight - 4 : r.bottom + 4) + 'px';
+            menu.firstChild.focus();
+        }
+
+        function openPanelFor(idx) {
+            openPanel(Math.max(0, filtered.indexOf(usersData[idx])));
+        }
+
+        function closeUserMenu() {
+            document.querySelectorAll('.user-menu').forEach(m => m.remove());
+        }
+        document.addEventListener('click', closeUserMenu);
+        document.addEventListener('scroll', closeUserMenu, true);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUserMenu(); });
 
         if (isAuthed) loadUsers();
     </script>

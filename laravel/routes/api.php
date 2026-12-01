@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Mobile\MobileAuthController;
 use App\Http\Controllers\Mobile\MobileReportController;
@@ -10,6 +12,7 @@ use App\Http\Controllers\Mobile\MobileNotificationController;
 use App\Http\Controllers\Mobile\MobileAnnouncementController;
 use App\Http\Controllers\Admin\AdminCitizenReportController;
 use App\Http\Controllers\Admin\AdminOfficeController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminAnnouncementController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +58,9 @@ Route::prefix('mobile')->name('mobile.')->group(function () {
     // ── Announcements (public — readable without login) ───────────────
     Route::get('announcements', [MobileAnnouncementController::class, 'index']);
 
+    // ── Report categories the citizen can choose (public) ─────────────
+    Route::get('concerns', [AdminSettingsController::class, 'publicConcerns']);
+
     // ── Public — no login required ────────────────────────────────────
     // NOTE: /community must be registered BEFORE the auth group's /{id}
     Route::get('reports/community', [MobileReportController::class, 'community']);
@@ -91,12 +97,26 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:sanctum', 'staff', 'ac
     Route::get('citizen-reports/summary',      [AdminCitizenReportController::class, 'summary']);
     Route::get('citizen-reports/map',          [AdminCitizenReportController::class, 'map']);
     Route::get('citizen-reports',              [AdminCitizenReportController::class, 'index']);
+    // Before {id}: that route also accepts text references (CW-…).
+    Route::get('citizen-reports/export',       [AdminCitizenReportController::class, 'export'])->middleware('superadmin:all');
+    Route::get('citizen-reports/duplicates',   [MonitoringController::class, 'duplicates'])->middleware('superadmin:all');
+    Route::get('citizen-reports/{id}/similar', [MonitoringController::class, 'similar'])->whereNumber('id');
     Route::get('citizen-reports/{id}',         [AdminCitizenReportController::class, 'show']);
     Route::post('citizen-reports/{id}/validate', [AdminCitizenReportController::class, 'validate'])->whereNumber('id');
     Route::post('citizen-reports/{id}/assign', [AdminCitizenReportController::class, 'assign'])->whereNumber('id');
 
     // Users — stats table on public/users.html
     Route::get('users',          [UserController::class, 'index'])->middleware('superadmin:all');
+
+    // Settings page
+    Route::put('settings',                 [AdminSettingsController::class, 'update']);
+    Route::get('concern-types',            [AdminSettingsController::class, 'concerns']);
+    Route::post('concern-types',           [AdminSettingsController::class, 'storeConcern']);
+    Route::post('concern-types/reorder',   [AdminSettingsController::class, 'reorderConcerns']);
+    Route::put('concern-types/{id}',       [AdminSettingsController::class, 'updateConcern'])->whereNumber('id');
+    Route::delete('concern-types/{id}',    [AdminSettingsController::class, 'destroyConcern'])->whereNumber('id');
+    Route::get('audit-logs',               [AdminSettingsController::class, 'logs'])->middleware('superadmin:all');
+    Route::get('audit-logs/export',        [AdminSettingsController::class, 'exportLogs'])->middleware('superadmin:all');
 
     // Government offices
     Route::get('offices',        [AdminOfficeController::class, 'index']);
@@ -124,6 +144,12 @@ Route::middleware(['auth:sanctum', 'staff', 'active'])->group(function () {
     Route::get('/user',   [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
+    // Own account + settings every role needs (formats, idle logout)
+    Route::get('/settings',          [AdminSettingsController::class, 'show']);
+    Route::get('/profile',           [ProfileController::class, 'show']);
+    Route::put('/profile',           [ProfileController::class, 'update']);
+    Route::put('/profile/password',  [ProfileController::class, 'password']);
+
     // Users (super_admin only) — creating or changing staff accounts is a
     // privilege escalation, so writes are gated; listing stays readable.
     // Reads are super_admin only as well: the list exposes every staff
@@ -139,6 +165,11 @@ Route::middleware(['auth:sanctum', 'staff', 'active'])->group(function () {
 
     // Analytics
     Route::get('/analytics',                      [AnalyticsController::class, 'full']);
+    // Per-day dashboard. super_admin only, reads included: it exposes the
+    // city-wide totals and the user counts.
+    Route::get('/analytics/daily',                [AnalyticsController::class, 'daily'])->middleware('superadmin:all');
+    Route::get('/analytics/performance',          [MonitoringController::class, 'performance']);
+    Route::get('/analytics/print',                [MonitoringController::class, 'printable']);
     Route::get('/analytics/summary',              [AnalyticsController::class, 'summary']);
     Route::get('/analytics/status-distribution',  [AnalyticsController::class, 'statusDistribution']);
     Route::get('/analytics/by-category',          [AnalyticsController::class, 'byCategory']);
@@ -159,6 +190,11 @@ Route::middleware(['auth:sanctum', 'staff', 'active'])->group(function () {
     // office currently assigned to the report (no super_admin access).
     Route::post('/admin/citizen-reports/{id}/priority',
         [AdminCitizenReportController::class, 'updatePriority'])->whereNumber('id');
+
+    // "After" photo: the assigned office (or the super admin); the
+    // controller checks ownership, like the status route below.
+    Route::post('/admin/citizen-reports/{id}/after-photo',
+        [AdminCitizenReportController::class, 'afterPhoto'])->whereNumber('id');
 
     // Status updates are shared: the super admin can drive any transition
     // (from Monitoring) and the assigned office can progress its own reports.

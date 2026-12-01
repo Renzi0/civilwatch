@@ -47,7 +47,7 @@ class _ReportSubmittedScreenState extends State<ReportSubmittedScreen>
     final hasRef = refNumber != '—';
     final submittedAtStr =
         widget.reportData['submittedAt'] as String? ?? DateTime.now().toIso8601String();
-    final submittedAt = DateTime.tryParse(submittedAtStr) ?? DateTime.now();
+    final submittedAt = DateTime.tryParse(submittedAtStr)?.toLocal() ?? DateTime.now();
 
     return Scaffold(
       backgroundColor: context.c.card,

@@ -159,7 +159,7 @@ function render() {
   }
   tbody.innerHTML = filtered.length ? filtered.map(r => `
     <tr>
-      <td><img class="table-photo" src="${Utils.safeUrl(r.imageUrl || getPhotoUrl(r.photo || r.issue))}" onerror="this.style.background='var(--gray-200)';this.removeAttribute('src')" alt="${Utils.esc(r.issue)}" /></td>
+      <td><img class="table-photo" src="${Utils.photoSrc(r.imageUrl)}" onerror="this.style.background='var(--gray-200)';this.removeAttribute('src')" alt="${Utils.esc(r.issue)}" /></td>
       <td><span class="ref-id">${Utils.esc(r.ref)}</span></td>
       <td style="font-size:13px;font-weight:600;color:var(--gray-800);">${Utils.esc(r.issue)}</td>
       <td style="font-size:13px;color:var(--gray-600);">${Utils.esc(r.barangay)}</td>

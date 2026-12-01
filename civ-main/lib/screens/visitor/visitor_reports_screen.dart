@@ -381,7 +381,7 @@ class _PublicReportCard extends StatelessWidget {
                             size: 12, color: context.c.textSecondary),
                         const SizedBox(width: 3),
                         Text(
-                          report.barangay,
+                          report.place,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: context.c.textSecondary,

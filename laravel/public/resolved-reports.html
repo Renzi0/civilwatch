@@ -256,13 +256,13 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', { month:'short', day:'numeric', year:'numeric' });
+            return Utils.shortDate(d);
         }
         function fmtTime(str) {
             if (!str) return '';
             var d = new Date(str);
             if (isNaN(d)) return '';
-            return d.toLocaleTimeString('en-PH', { hour:'2-digit', minute:'2-digit' });
+            return Utils.shortTime(d);
         }
         function normCategory(c) {
             if (!c) return '';
@@ -375,10 +375,11 @@
             var html = '<button class="page-btn" onclick="goPage(' + (currentPage-1) + ')" '
                      + (currentPage===1 ? 'disabled' : '') + '>'
                      + '<span class="material-symbols-outlined">chevron_left</span></button>';
-            for (var i = 1; i <= total; i++) {
+            Utils.pageNumbers(currentPage, total).forEach(function(i) {
+                if (!i) { html += '<span class="page-gap">…</span>'; return; }
                 html += '<button class="page-btn ' + (i===currentPage?'active':'')
                       + '" onclick="goPage(' + i + ')">' + i + '</button>';
-            }
+            });
             html += '<button class="page-btn" onclick="goPage(' + (currentPage+1) + ')" '
                   + (currentPage===total ? 'disabled' : '') + '>'
                   + '<span class="material-symbols-outlined">chevron_right</span></button>';
@@ -448,17 +449,11 @@
             if (!allResolved.length) Skeleton.injectTableRows('resolvedTableBody', 6, 9);
             try {
                 var results = await Promise.all([
-                    Api.get('/api/admin/citizen-reports', { status: 'Resolved', limit: 500 }),
+                    Utils.fetchAllReports({ status: 'Resolved' }),
                     Api.get('/api/admin/citizen-reports/summary'),
                 ]);
-                var listJson    = results[0];
                 var summaryJson = results[1];
-
-                if (!listJson || !listJson.success) throw new Error('API error');
-
-                allResolved = (listJson.data && listJson.data.data)
-                    ? listJson.data.data
-                    : (listJson.data || []);
+                allResolved = results[0];
 
                 allResolved.sort(function(a, b) {
                     return new Date(b.resolvedAt || b.resolved_at || 0)
@@ -470,7 +465,7 @@
                 if (rangeText && dates.length) {
                     const min = new Date(Math.min.apply(null, dates));
                     const max = new Date(Math.max.apply(null, dates));
-                    const fmt = d => d.toISOString().slice(0,10);
+                    const fmt = d => Utils.shortDate(d); // local date; toISOString() is UTC
                     rangeText.textContent = fmt(min) + ' – ' + fmt(max);
                 }
 

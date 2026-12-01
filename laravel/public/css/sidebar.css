@@ -223,3 +223,5 @@
   justify-content: center;
   padding: 10px;
 }
+
+.nav-badge[hidden] { display: none; }

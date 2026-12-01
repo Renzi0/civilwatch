@@ -412,7 +412,7 @@ class _ResultCard extends StatelessWidget {
                   icon: Icons.location_on_rounded,
                   label: 'Location',
                   value:
-                      '${report.barangay}, Digos City',
+                      report.place,
                 ),
                 const SizedBox(height: 10),
                 _DetailRow(

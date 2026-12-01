@@ -216,7 +216,7 @@
                         <article class="rd-card" id="photoCard">
                             <h2>Report Photo</h2>
                             <div class="rd-image-wrap">
-                                <img id="incidentPhoto" class="rd-image" src="" alt="Incident photo" style="display:none" onerror="this.style.display='none'; var p=document.getElementById('photoPlaceholder'); if(p)p.style.display='flex';" />
+                                <img id="incidentPhoto" class="rd-image" alt="Incident photo" style="display:none" onerror="this.style.display='none'; var p=document.getElementById('photoPlaceholder'); if(p)p.style.display='flex';" />
                                 <div id="photoPlaceholder" class="rd-image-placeholder" style="display:none">
                                     <span class="material-symbols-outlined">image</span>
                                     <span>No photo available</span>
@@ -226,7 +226,7 @@
 
                         <article class="rd-card">
                             <h2>Location</h2>
-                            <div class="rd-map-note"><span class="material-symbols-outlined">location_on</span><span id="locationLabel">Digos City</span></div>
+                            <div class="rd-map-note"><span class="material-symbols-outlined">location_on</span><span id="mapLocationLabel">Digos City</span></div>
                             <div id="detailMap" class="rd-map"></div>
                         </article>
 
@@ -302,6 +302,7 @@
                                 <div style="min-width:0;">
                                     <div id="assignedOfficeName" class="rd-info-name">Not yet assigned</div>
                                     <div id="assignedOfficeBadge"></div>
+                                    <div id="assignedOfficeDue" style="margin-top:6px;font-size:12px;color:var(--gray-600);"></div>
                                 </div>
                             </div>
                         </article>
@@ -454,8 +455,8 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', { month:'short', day:'numeric', year:'numeric' }) +
-                ' · ' + d.toLocaleTimeString('en-PH', { hour:'2-digit', minute:'2-digit' });
+            return Utils.shortDate(d) +
+                ' · ' + Utils.shortTime(d);
         }
 
         function normCategory(c) {
@@ -553,6 +554,8 @@
             var desc = r.description || '—';
             var lat = parseFloat(r.latitude || r.lat) || 6.7498;
             var lng = parseFloat(r.longitude || r.lng) || 125.3572;
+            // Without coordinates the map only shows the city: no pin.
+            var hasLocation = r.latitude != null && r.longitude != null;
             var photo = r.imageUrl || r.photo_url || null;
             var date = fmtDate(r.submittedAt || r.created_at || '—');
             var office = (r.assignedOffice && typeof r.assignedOffice === 'object') ? r.assignedOffice.name : (r.assignedOffice || null);
@@ -563,6 +566,8 @@
             document.getElementById('statusBadge').innerHTML = Utils.statusBadge(status);
             document.getElementById('submittedAt').textContent = date;
             document.getElementById('locationLabel').textContent = barangay + ', Digos City';
+            document.getElementById('mapLocationLabel').textContent = barangay + ', Digos City'
+                + (hasLocation ? '' : ' (exact location not provided)');
 
             document.getElementById('summaryCategory').innerHTML = Utils.categoryBadge(cat);
             document.getElementById('summaryLocation').textContent = barangay;
@@ -588,6 +593,7 @@
 
             document.getElementById('assignedOfficeName').textContent = office || 'Not yet assigned';
             document.getElementById('assignedOfficeBadge').innerHTML = Utils.statusBadge(office ? status : 'Pending Validation');
+            document.getElementById('assignedOfficeDue').innerHTML = Utils.esc(Utils.dueText(r)) + (r.overdueDays > 0 ? '<br>' + Utils.overdueBadge(r.overdueDays) : '');
 
             var imgEl = document.getElementById('incidentPhoto');
             var phEl = document.getElementById('photoPlaceholder');
@@ -651,7 +657,7 @@
                 iconSize:[26,26], iconAnchor:[13,13]
             });
             detailMap.eachLayer(function(layer){ if (layer instanceof L.Marker) detailMap.removeLayer(layer); });
-            L.marker([lat, lng], { icon: pinIcon }).addTo(detailMap).bindPopup('<strong>'+Utils.esc(concern)+'</strong><br>'+Utils.esc(barangay)).openPopup();
+            if (hasLocation) L.marker([lat, lng], { icon: pinIcon }).addTo(detailMap).bindPopup('<strong>'+Utils.esc(concern)+'</strong><br>'+Utils.esc(barangay)).openPopup();
             setTimeout(function() { if (detailMap) detailMap.invalidateSize(); }, 150);
 
             var workflowActions = document.getElementById('workflowActions');

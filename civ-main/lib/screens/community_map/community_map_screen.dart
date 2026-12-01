@@ -29,22 +29,23 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
 
   /// Convert community reports from AppState into MapPin objects
   List<MapPin> _toPins(List<IncidentReport> reports) {
-    return reports
-        .where((r) => r.latitude != 0 && r.longitude != 0)
-        .map((r) => MapPin(
+    return [
+      for (final r in reports)
+        if (r.location case final location?)
+          MapPin(
               id: 'pin-${r.id}',
               reportId: r.id,
               category: r.category,
               issue: r.issue,
               description: r.description,
-              barangay: r.barangay,
+              barangay: r.place,
               status: r.status,
               referenceNumber: r.referenceNumber,
-              lat: r.latitude,
-              lng: r.longitude,
+              lat: location.latitude,
+              lng: location.longitude,
               imageUrl: r.imageUrl,
-            ))
-        .toList();
+            ),
+    ];
   }
 
   List<MapPin> _filteredPins(List<MapPin> pins) {
@@ -76,15 +77,16 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
     return ListenableBuilder(
       listenable: AppState(),
       builder: (context, _) {
-        final allPins = _toPins(AppState().communityReportsPublic);
+        // The tiles count every public report; the map can only pin the ones
+        // that have a location.
+        final reports = AppState().communityReportsPublic;
+        final allPins = _toPins(reports);
         final filtered = _filteredPins(allPins);
 
         final infraCount =
-            allPins.where((p) => p.category == 'Infrastructure').length;
+            reports.where((r) => r.category == 'Infrastructure').length;
         final envCount =
-            allPins.where((p) => p.category == 'Environment').length;
-        final othersCount =
-            allPins.where((p) => p.category == 'Others').length;
+            reports.where((r) => r.category == 'Environment').length;
 
         return Scaffold(
       body: SafeArea(
@@ -203,10 +205,9 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
                     )
                   : _StatsBar(
                       key: const ValueKey('stats'),
-                      total: allPins.length,
+                      total: reports.length,
                       infraCount: infraCount,
                       envCount: envCount,
-                      othersCount: othersCount,
                     ),
             ),
           ],
@@ -411,15 +412,6 @@ class _FilterRow extends StatelessWidget {
               icon: Icons.eco_rounded,
               activeColor: AppColors.onAccent,
               activeBg: AppColors.environment,
-            ),
-            const SizedBox(width: 8),
-            MapFilterChip(
-              label: 'Others',
-              isSelected: activeFilter == 'Others',
-              onTap: () => onChanged('Others'),
-              icon: Icons.more_horiz_rounded,
-              activeColor: AppColors.onAccent,
-              activeBg: AppColors.statusSubmitted,
             ),
             const SizedBox(width: 8),
             MapFilterChip(
@@ -843,14 +835,12 @@ class _StatsBar extends StatelessWidget {
   final int total;
   final int infraCount;
   final int envCount;
-  final int othersCount;
 
   const _StatsBar({
     super.key,
     required this.total,
     required this.infraCount,
     required this.envCount,
-    required this.othersCount,
   });
 
   @override
@@ -935,32 +925,6 @@ class _StatTile extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-// â”€â”€ Zoom button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-class _ZoomBtn extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  const _ZoomBtn({required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 34,
-        height: 34,
-        decoration: BoxDecoration(
-          color: context.c.card,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: const [
-            BoxShadow(color: AppColors.cardShadow, blurRadius: 4),
-          ],
-        ),
-        child: Icon(icon, size: 20, color: context.c.textPrimary),
       ),
     );
   }

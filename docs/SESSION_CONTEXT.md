@@ -11,11 +11,11 @@ context. See `AGENTS.md` for the full startup rule and the budget below.
 
 ## NOW
 
-- at:      2026-11-17 - latest change = 088 (CEO/CENRO dark mode verified, 16/16 pages); 087 office dark mode; 086 notification badge; 085 dark mode; 076-081 security audit
-- running: this clone = C:\Users\Administrator\Downloads\civmain on a PC with portable PHP 8.3 + Composer + MariaDB 10.11 in C:\Users\Administrator\Downloads\tools (no XAMPP, Flutter or Node); app on http://127.0.0.1:8000, start commands in .claude/launch.json
-- doing:   nothing in progress - audit follow-up done (tests 27/27 SQLite + MariaDB); what was removed/changed: PROJECT_CONTEXT.md section 11
-- next:    see docs/TASKS.md "Security audit follow-up" (XAMPP migrate, rotate seed passwords, Flutter pub get/analyze/rebuild)
-- blocked: Flutter changes from 076-079 are unverified until run on a machine with the Flutter SDK
+- at:      2026-12-01 - latest changes = 102 tip without Others, 101 assign form opens after approve, 097 announcements page, 098 overdue reports, 099 possible duplicates, 100 printable report; 089-096 before that
+- running: zip copy at C:\Users\User\Downloads\civmain-main\civmain-main (local git, branch civilwatch-updates, no remote yet); portable PHP/MariaDB/Flutter in C:\Users\User\civ-tools
+- doing:   nothing open; 097-101 checked in a browser, 75/75 Laravel, 19/19 Flutter - see ../../HANDOFF.md
+- next:    run `php artisan migrate` on every install (098 needs it); put 089-102 on the GitHub repo, then fill the hashes in changes/README.md; see docs/TASKS.md
+- blocked: Android/iOS builds and a device test need a machine with the Android SDK / Xcode
 
 Detailed/portable notes → [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) · open work → [`TASKS.md`](TASKS.md)
 

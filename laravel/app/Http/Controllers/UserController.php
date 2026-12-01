@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -80,7 +82,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name'      => 'required|string|max:120',
             'email'     => 'required|email|max:191|unique:users,email',
-            'password'  => 'required|string|min:8',
+            'password'  => ['required', ...Setting::passwordRules()],
             'role'      => ['required', Rule::in(['super_admin', 'ceo', 'cenro'])],
             'office'    => 'nullable|string|max:100',
             'is_active' => 'boolean',
@@ -94,6 +96,8 @@ class UserController extends Controller
             'office'        => $validated['office'] ?? null,
             'is_active'     => $validated['is_active'] ?? true,
         ]);
+
+        AuditLog::record('user', "Created account {$user->email} ({$user->role})");
 
         return response()->json([
             'success' => true,
@@ -121,11 +125,18 @@ class UserController extends Controller
         $validated = $request->validate([
             'name'      => 'sometimes|required|string|max:120',
             'email'     => ['sometimes', 'required', 'email', 'max:191', Rule::unique('users', 'email')->ignore($user->id)],
-            'password'  => 'nullable|string|min:8',
+            'password'  => ['nullable', ...Setting::passwordRules()],
             'role'      => ['sometimes', 'required', Rule::in(['super_admin', 'ceo', 'cenro'])],
             'office'    => 'nullable|string|max:100',
             'is_active' => 'boolean',
         ]);
+
+        // Never let an admin lock themselves — or everyone — out.
+        $losesAdmin = (isset($validated['role']) && $validated['role'] !== 'super_admin')
+            || (isset($validated['is_active']) && ! $validated['is_active']);
+        if ($user->isSuperAdmin() && $losesAdmin && ($refusal = $this->refuseLosingAdmin($request, $user))) {
+            return $refusal;
+        }
 
         // Build update data — only update what was sent
         $updateData = [];
@@ -142,14 +153,20 @@ class UserController extends Controller
             $updateData['password_hash'] = Hash::make($validated['password']);
         }
 
+        $roleChanged = isset($updateData['role']) && $updateData['role'] !== $user->role;
         $user->update($updateData);
 
         // A deactivated account or a reset password must not keep working
         // through tokens issued before the change.
         if ((array_key_exists('is_active', $updateData) && ! $updateData['is_active'])
-            || isset($updateData['password_hash'])) {
+            || isset($updateData['password_hash'])
+            || $roleChanged) {
             $user->tokens()->delete();
         }
+
+        $what = array_map(fn ($k) => ['password_hash' => 'password', 'is_active' => 'status'][$k] ?? $k, array_keys($updateData));
+        AuditLog::record('user', "Changed account {$user->email}" . ($what ? ': ' . implode(', ', $what) : '')
+            . (isset($updateData['is_active']) ? ($user->is_active ? ' (activated)' : ' (deactivated)') : ''));
 
         return response()->json([
             'success' => true,
@@ -181,12 +198,30 @@ class UserController extends Controller
             ], 403);
         }
 
+        if ($user->isSuperAdmin() && ($refusal = $this->refuseLosingAdmin($request, $user))) {
+            return $refusal;
+        }
+
         $user->tokens()->delete();
         $user->delete();
+        AuditLog::record('user', "Deleted account {$user->email}");
 
         return response()->json([
             'success' => true,
             'message' => 'User deleted successfully.',
         ], 200);
+    }
+
+    /** Refuse removing one's own admin access, or the last active admin's. */
+    private function refuseLosingAdmin(Request $request, User $user): ?JsonResponse
+    {
+        $message = null;
+        if ($request->user()->id === $user->id) {
+            $message = 'You cannot remove your own administrator access.';
+        } elseif ($user->is_active && ! User::where('role', 'super_admin')->where('is_active', true)->where('id', '!=', $user->id)->exists()) {
+            $message = 'At least one active administrator is required.';
+        }
+
+        return $message ? response()->json(['success' => false, 'message' => $message], 422) : null;
     }
 }

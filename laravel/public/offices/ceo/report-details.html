@@ -452,6 +452,12 @@
             background: var(--office-fill, var(--office-color));
             border-color: var(--office-color);
         }
+        @media (max-width: 720px) {
+            .detail-top-grid, .detail-mid-grid, .detail-bottom-grid { grid-template-columns: minmax(0, 1fr); }
+            .info-table td:nth-child(2) { width: auto; }
+            .info-table td:last-child { overflow-wrap: anywhere; }
+            #afterPhotoBtn { white-space: normal; max-width: 100%; }
+        }
     </style>
 </head>
 
@@ -472,7 +478,7 @@
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                     <div>
                         <div class="detail-title">Infrastructure Report Details</div>
-                        <div class="detail-ref" id="reportRef">CW-2026-00132</div>
+                        <div class="detail-ref" id="reportRef">—</div>
                     </div>
                     <div class="detail-meta-row">
                         <span id="statusBadgeEl"></span>
@@ -484,8 +490,8 @@
                 <div class="detail-top-grid">
                     <div class="card card-padded">
                         <div class="card-header"><span class="card-title">Incident Photo</span></div>
-                        <img id="incidentPhoto" class="incident-photo" src="" alt="Incident photo" />
-                        <div class="photo-caption">Photo submitted by the reporting citizen</div>
+                        <img id="incidentPhoto" class="incident-photo" alt="Incident photo" />
+                        <div class="photo-caption" id="photoCaption">Photo submitted by the reporting citizen</div>
                     </div>
                     <div class="card card-padded">
                         <div class="card-header"><span class="card-title">Incident Information</span></div>
@@ -501,14 +507,19 @@
                                 <td id="infoPriority">&mdash;</td>
                             </tr>
                             <tr>
+                                <td><span class="material-symbols-outlined">alarm</span></td>
+                                <td>Due Date</td>
+                                <td id="infoDue">—</td>
+                            </tr>
+                            <tr>
                                 <td><span class="material-symbols-outlined">location_on</span></td>
                                 <td>Location</td>
-                                <td id="infoLocation">Poblacion, Digos City</td>
+                                <td id="infoLocation">—</td>
                             </tr>
                             <tr>
                                 <td><span class="material-symbols-outlined">my_location</span></td>
                                 <td>Coordinates</td>
-                                <td id="infoCoords">6.7490, 125.3570</td>
+                                <td id="infoCoords">—</td>
                             </tr>
                             <tr>
                                 <td><span class="material-symbols-outlined">calendar_today</span></td>
@@ -518,7 +529,7 @@
                             <tr>
                                 <td><span class="material-symbols-outlined">tag</span></td>
                                 <td>Reference Number</td>
-                                <td id="infoRef">CW-2026-00132</td>
+                                <td id="infoRef">—</td>
                             </tr>
                         </table>
                     </div>
@@ -555,7 +566,11 @@
                 <div class="detail-mid-grid">
                     <div class="card card-padded">
                         <div class="card-header"><span class="card-title">Description</span></div>
-                        <p class="desc-text" id="infoDesc">Deep potholes along Rizal Street causing difficulty for vehicles and pedestrians. Road surface is severely damaged and requires immediate repair.</p>
+                        <p class="desc-text" id="infoDesc">—</p>
+                        <div id="noteRow" hidden style="margin-top:14px;">
+                            <span class="card-title">Instructions from the administrator</span>
+                            <p class="desc-text" id="infoNote" style="white-space:pre-line"></p>
+                        </div>
                     </div>
                     <div class="card card-padded">
                         <div class="card-header"><span class="card-title">Map Preview</span></div>
@@ -613,7 +628,7 @@
                             <span class="card-title">Progress Photos</span>
                             <span style="font-size:11px;color:var(--gray-400);font-weight:500;">Before &amp; After</span>
                         </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;">
 
                             <!-- BEFORE -->
                             <div>
@@ -621,7 +636,7 @@
                                     <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#FEF3C7;color:#D97706;font-size:10px;font-weight:800;">B</span>
                                     Before <span style="font-size:10px;font-weight:500;color:var(--gray-400);">(submitted by citizen)</span>
                                 </div>
-                                <img id="beforePhoto" src="" alt="Before photo" style="width:100%;height:150px;object-fit:cover;border-radius:var(--radius-md);background:var(--gray-100);display:block;" />
+                                <img id="beforePhoto" alt="Before photo" style="width:100%;height:150px;object-fit:cover;border-radius:var(--radius-md);background:var(--gray-100);display:block;" />
                                 <div style="font-size:11px;color:var(--gray-400);margin-top:5px;text-align:center;">Original incident photo</div>
                             </div>
 
@@ -631,13 +646,15 @@
                                     <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#ECFDF5;color:#10B981;font-size:10px;font-weight:800;">A</span>
                                     After <span style="font-size:10px;font-weight:500;color:var(--gray-400);">(uploaded by CEO)</span>
                                 </div>
-                                <div style="width:100%;height:150px;border:2px dashed var(--gray-200);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gray-400);background:var(--gray-50);">
+                                <img id="afterPhoto" alt="After photo" style="display:none;width:100%;height:150px;object-fit:cover;border-radius:var(--radius-md);background:var(--gray-100);" />
+                                <div id="afterPhotoEmpty" style="width:100%;height:150px;border:2px dashed var(--gray-200);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gray-400);background:var(--gray-50);">
                                     <span class="material-symbols-outlined" style="font-size:32px;">add_photo_alternate</span>
                                     <div style="font-size:12px;">No after photo yet</div>
                                 </div>
                                 <div style="margin-top:8px;text-align:center;">
-                                    <button class="btn btn-secondary" style="font-size:12px;padding:7px 14px;" onclick="Utils.showToast('Photo upload coming in next update','info')">
-                                        <span class="material-symbols-outlined" style="font-size:15px;">cloud_upload</span> Upload After Photo
+                                    <input type="file" id="afterPhotoInput" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadAfterPhoto(this)" />
+                                    <button type="button" class="btn btn-secondary" id="afterPhotoBtn" disabled style="font-size:12px;padding:7px 14px;" onclick="document.getElementById('afterPhotoInput').click()">
+                                        <span class="material-symbols-outlined" style="font-size:15px;">cloud_upload</span> <span id="afterPhotoLabel">Upload After Photo</span>
                                     </button>
                                 </div>
                             </div>
@@ -672,7 +689,7 @@
                 </div>
                 <div style="font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:8px;">Mark Report as Resolved?</div>
                 <div style="font-size:13px;color:var(--gray-500);line-height:1.6;">
-                    You are about to mark report <strong id="modalRefLabel">CW-2026-00132</strong> as <strong>Resolved</strong>.<br>
+                    You are about to mark report <strong id="modalRefLabel">—</strong> as <strong>Resolved</strong>.<br>
                     This action will notify the Super Administrator and the reporting citizen.
                 </div>
             </div>
@@ -720,8 +737,8 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', { month:'short', day:'numeric', year:'numeric' }) +
-                ' · ' + d.toLocaleTimeString('en-PH', { hour:'2-digit', minute:'2-digit' });
+            return Utils.shortDate(d) +
+                ' · ' + Utils.shortTime(d);
         }
 
         // Map a live API report onto the shape this page renders.
@@ -730,6 +747,13 @@
             return {
                 issue: d.issue || d.concern || 'Report',
                 barangay: d.barangay ? (d.barangay + ', ' + city) : city,
+                id: d.id,
+                afterImageUrl: d.afterImageUrl || null,
+                note: d.assignmentNote || '',
+                dueAt: d.dueAt || null,
+                overdueDays: Number(d.overdueDays) || 0,
+                // Without coordinates the map only shows the city: no pin.
+                hasLocation: d.latitude != null && d.longitude != null,
                 lat: parseFloat(d.latitude || d.lat) || 6.7498,
                 lng: parseFloat(d.longitude || d.lng) || 125.3572,
                 status: normalizeStatus(d.status),
@@ -760,14 +784,23 @@
             document.getElementById('infoCategory').textContent =
                 (report.category === 'Environment' || report.category === 'Environmental') ? 'Environmental' : OFFICE_CATEGORY;
             document.getElementById('infoPriority').textContent = report.priority || '—';
+            document.getElementById('infoDue').innerHTML = report.dueAt ? Utils.esc(Utils.shortDate(report.dueAt)) + ' ' + Utils.overdueBadge(report.overdueDays) : '—';
             document.getElementById('infoLocation').textContent = report.barangay;
-            document.getElementById('infoCoords').textContent = report.lat.toFixed(6) + ', ' + report.lng.toFixed(6);
+            document.getElementById('infoCoords').textContent = report.hasLocation
+                ? report.lat.toFixed(6) + ', ' + report.lng.toFixed(6)
+                : 'Not provided';
             document.getElementById('infoDate').innerHTML = Utils.esc(report.date).replace(' · ', ' &bull; ');
             document.getElementById('infoDesc').textContent = report.desc;
+            document.getElementById('infoNote').textContent = report.note;
+            document.getElementById('noteRow').hidden = !report.note;
             document.getElementById('assignedDate').textContent = report.assigned;
             document.getElementById('modalRefLabel').textContent = ref;
-            document.getElementById('incidentPhoto').src = report.imageUrl || getPhotoUrl(report.photo);
-            document.getElementById('beforePhoto').src = report.imageUrl || getPhotoUrl(report.photo);
+            document.getElementById('incidentPhoto').src = report.imageUrl || Utils.NO_PHOTO;
+            document.getElementById('beforePhoto').src = report.imageUrl || Utils.NO_PHOTO;
+            reportId = report.id;
+            showAfterPhoto(report.afterImageUrl);
+            document.getElementById('afterPhotoBtn').disabled = false;
+            if (!report.imageUrl) document.getElementById('photoCaption').textContent = 'The citizen did not attach a photo';
             document.getElementById('statusSelect').value = report.status;
 
             // Status badge
@@ -804,7 +837,7 @@
                 iconSize: [24, 24],
                 iconAnchor: [12, 12]
             });
-            L.marker([report.lat, report.lng], {
+            if (report.hasLocation) L.marker([report.lat, report.lng], {
                 icon
             }).addTo(map).bindPopup(Utils.esc(report.issue)).openPopup();
         }
@@ -927,6 +960,45 @@
                 applyStatusLocally(status);
                 document.getElementById('remarksInput').value = '';
                 document.getElementById('charCount').textContent = '0/500';
+            }
+        }
+
+        // ── After photo ───────────────────────────────────────────────
+        var reportId = null; // numeric id, set once the report has loaded
+
+        function showAfterPhoto(url) {
+            const img = document.getElementById('afterPhoto');
+            img.style.display = url ? 'block' : 'none';
+            if (url) img.src = url;
+            document.getElementById('afterPhotoEmpty').style.display = url ? 'none' : 'flex';
+            document.getElementById('afterPhotoLabel').textContent = url ? 'Replace After Photo' : 'Upload After Photo';
+        }
+
+        async function uploadAfterPhoto(input) {
+            const file = input.files[0];
+            input.value = ''; // choosing the same file again must fire again
+            if (!file || !reportId) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                return Utils.showToast('Choose a JPG, PNG or WebP photo.', 'error');
+            }
+            if (file.size > 5 * 1024 * 1024) return Utils.showToast('The photo must be 5 MB or smaller.', 'error');
+
+            const btn = document.getElementById('afterPhotoBtn');
+            btn.disabled = true;
+            try {
+                const body = new FormData();
+                body.append('photo', file);
+                const headers = Api.headers();
+                delete headers['Content-Type']; // the browser sets the multipart boundary
+                const res = await fetch('/api/admin/citizen-reports/' + reportId + '/after-photo', { method: 'POST', headers, body });
+                const json = await Api._handle(res);
+                if (json === null) return;
+                Utils.showToast(json.message || 'Upload failed.', json.success ? 'success' : 'error', json.success ? 3000 : 5000);
+                if (json.success) showAfterPhoto(json.data.afterImageUrl);
+            } catch (e) {
+                Utils.showToast('Upload failed. Check your connection.', 'error');
+            } finally {
+                btn.disabled = false;
             }
         }
 

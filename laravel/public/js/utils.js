@@ -44,6 +44,18 @@ const Utils = {
         return Utils.esc(s);
     },
 
+    // Shown when a citizen attached no photo. Never a stock picture: staff
+    // would take it for the real incident.
+    NO_PHOTO: 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+        '<rect width="400" height="300" fill="#E5E7EB"/>' +
+        '<text x="200" y="158" font-family="sans-serif" font-size="26" fill="#4B5563" text-anchor="middle">No photo</text></svg>'),
+
+    // Report photo for a src attribute inside an HTML string.
+    photoSrc(url) {
+        return Utils.safeUrl(url) || Utils.esc(Utils.NO_PHOTO);
+    },
+
     // Format date string
     formatDate(dateStr) {
         return dateStr || '—';
@@ -115,7 +127,7 @@ const Utils = {
     },
 
     // Get category badge HTML — canonical API value 'Environment' displays as
-    // 'Environmental'; 'Others' keeps its own badge instead of being mislabeled.
+    // 'Environmental'.
     categoryBadge(category) {
         const labels = {
             'Infrastructure': {
@@ -132,11 +144,6 @@ const Utils = {
                 cls: 'badge-env',
                 icon: 'eco',
                 label: 'Environmental'
-            },
-            'Others': {
-                cls: 'badge-others',
-                icon: 'category',
-                label: 'Others'
             },
         };
         const b = labels[category] || {
@@ -216,19 +223,56 @@ const Utils = {
         return s === 'Assigned' ? 'Assigned to Office' : s;
     },
 
-    // Format an API timestamp as e.g. 'May 21, 2026' / '9:20 AM'.
+    // The settings every page needs, cached by App.loadSettings (js/app.js).
+    settings() {
+        try { return JSON.parse(localStorage.getItem('cw_settings')) || {}; } catch (e) { return {}; }
+    },
+
+    // Format an API timestamp as e.g. 'May 21, 2026' / '9:20 AM', in the
+    // formats chosen in Settings → General.
     shortDate(str) {
         if (!str) return '—';
         const d = new Date(str);
         if (isNaN(d)) return String(str);
-        return d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+        const [y, m, day] = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')];
+        switch (Utils.settings().date_format) {
+            case 'mdy': return `${m}/${day}/${y}`;
+            case 'dmy': return `${day}/${m}/${y}`;
+            case 'iso': return `${y}-${m}-${day}`;
+            default: return d.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
     },
 
     shortTime(str) {
         if (!str) return '';
         const d = new Date(str);
         if (isNaN(d)) return '';
-        return d.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+        return Utils.settings().time_format === '24' ?
+            d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) :
+            d.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit', hour12: true });
+    },
+
+    // Download a file from the API (a plain link cannot send the token).
+    async download(url, params = {}) {
+        try {
+            const qs = new URLSearchParams(params).toString();
+            const res = await fetch(url + (qs ? '?' + qs : ''), { headers: Api.headers() });
+            if (!res.ok) {
+                const json = await Api._handle(res);
+                if (json) Utils.showToast(json.message || 'Download failed.', 'error');
+                return false;
+            }
+            const name = /filename="?([^";]+)"?/.exec(res.headers.get('Content-Disposition') || '');
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(await res.blob());
+            link.download = name ? name[1] : 'download.csv';
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+            return true;
+        } catch (e) {
+            Utils.showToast('Download failed. Check your connection.', 'error');
+            return false;
+        }
     },
 
     // The date a report was handed to an office (its 'Assigned to Office'
@@ -264,7 +308,32 @@ const Utils = {
             lng: (r.longitude != null ? parseFloat(r.longitude) : (r.lng != null ? parseFloat(r.lng) : null)),
             submittedAt: submittedAt,
             resolvedAt: resolvedAt,
+            dueAt: r.dueAt || null,
+            overdueDays: Number(r.overdueDays) || 0,
         };
+    },
+
+    // Fetch EVERY report matching `params` (e.g. { status: 'Approved' }),
+    // following the API's pages. Asking for one page of 200/500 rows silently
+    // hid the rest. Returns an array, or throws when a page cannot be loaded.
+    async fetchAllReports(params = {}) {
+        const rows = [];
+        const seen = new Set();
+        let page = 1;
+        let lastPage = 1;
+        do {
+            const json = await Api.get('/api/admin/citizen-reports', { ...params, limit: 500, page: page });
+            if (!json || !json.success) throw new Error((json && json.message) || 'API error');
+            const d = json.data || {};
+            // A report submitted between two page requests shifts the pages,
+            // so the same row can come back twice.
+            (Array.isArray(d.data) ? d.data : []).forEach(r => {
+                if (!seen.has(r.id)) { seen.add(r.id); rows.push(r); }
+            });
+            lastPage = Number(d.last_page) || 1;
+            page++;
+        } while (page <= lastPage && page <= 50); // hard stop: 25k rows
+        return rows;
     },
 
     // Fetch every report assigned to the signed-in office (the API scopes
@@ -318,6 +387,50 @@ const Utils = {
         return `${Math.floor(minutesAgo / 1440)} days ago`;
     },
 
+    // Page buttons to show: first, last and the pages around the current one
+    // (0 = a gap). One button per page ran off the screen on long lists.
+    pageNumbers(current, total) {
+        const out = [];
+        for (let i = 1; i <= total; i++) {
+            if (i === 1 || i === total || Math.abs(i - current) <= 1) out.push(i);
+            else if (out[out.length - 1] !== 0) out.push(0);
+        }
+        return out;
+    },
+
+    // '3 days overdue' badge, or '' when the report is on time.
+    overdueBadge(days) {
+        const n = Number(days) || 0;
+        return n > 0 ? `<span class="badge badge-overdue"><span class="material-symbols-outlined">alarm</span>${n} day${n === 1 ? '' : 's'} overdue</span>` : '';
+    },
+
+    // 'Due Dec 8, 2026' for a report an office is still working on.
+    dueText(r) {
+        return r && r.dueAt && ['Assigned to Office', 'Assigned', 'In Progress'].includes(r.status) ? 'Due ' + Utils.shortDate(r.dueAt) : '';
+    },
+
+    // Fill #performance (Analytics pages) from GET /api/analytics/performance.
+    async loadPerformance() {
+        const el = document.getElementById('performance');
+        if (!el) return;
+        try {
+            const json = await Api.get('/api/analytics/performance');
+            if (json === null) return;
+            if (!json.success) throw new Error(json.message);
+            const d = json.data;
+            el.innerHTML = `<table class="da-table"><thead><tr><th scope="col">Office</th><th scope="col" class="num">Open</th><th scope="col" class="num">Overdue</th>
+                <th scope="col" class="num">Resolved</th><th scope="col" class="num">Average days to resolve</th><th scope="col" class="num">Resolved on time</th></tr></thead><tbody>` +
+                d.offices.map(o => `<tr><th scope="row">${Utils.esc(o.name)}</th><td class="num">${o.open}</td><td class="num">${o.overdue ? `<strong>${o.overdue}</strong>` : 0}</td>
+                <td class="num">${o.resolved}</td><td class="num">${o.average_days ?? '—'}</td><td class="num">${o.on_time_percent === null ? '—' : o.on_time_percent + '%'}</td></tr>`).join('') +
+                '</tbody></table>';
+            document.getElementById('performanceNote').textContent =
+                `Target from assignment: High ${d.targets.High}, Medium ${d.targets.Medium}, Low ${d.targets.Low} days.`;
+        } catch (e) {
+            console.error('Performance load failed:', e);
+            el.textContent = 'Could not load the office performance.';
+        }
+    },
+
     // Highlight search term
     // Returns HTML: both the text and the query are escaped first.
     highlight(text, query) {
@@ -330,55 +443,108 @@ const Utils = {
 };
 
 // ============================================================
-// Shared Photo renderer - Real Unsplash images for demo
+// CwForm — small form in a native <dialog>
 // ============================================================
-const PHOTO_URLS = {
-    'damaged-road': 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=300&fit=crop&q=80',
-    'illegal-dumping': 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=400&h=300&fit=crop&q=80',
-    'damaged-sidewalk': 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400&h=300&fit=crop&q=80',
-    'blocked-drainage': 'https://images.unsplash.com/photo-1590845947670-c009801ffa74?w=400&h=300&fit=crop&q=80',
-    'overgrown': 'https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=400&h=300&fit=crop&q=80',
-    'streetlight': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=300&fit=crop&q=80',
-    'broken-bridge': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&q=80',
-    'soil-erosion': 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=400&h=300&fit=crop&q=80',
-    'road-sign': 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=300&fit=crop&q=80',
+//
+// CwForm.open({
+//   title, submit = 'Save',
+//   fields: [{ name, label, type, value, options: [[value, label]], required,
+//              maxlength, help }],
+//   onSubmit: async values => the API's JSON,
+//   onDone:   json => {},      // only after { success: true }
+// });
+// The dialog stays open, with what was typed, until the server accepts it.
+// ============================================================
+
+const CwForm = {
+    open({ title, fields, submit = 'Save', onSubmit, onDone }) {
+        const esc = v => Utils.esc(v);
+        const dlg = document.createElement('dialog');
+        dlg.className = 'cw-form';
+        dlg.setAttribute('aria-label', title);
+        dlg.innerHTML = `<form novalidate>
+            <div class="cw-form-title">${esc(title)}</div>
+            ${fields.map(f => {
+                const attrs = `id="cwf-${esc(f.name)}" name="${esc(f.name)}" class="${f.type === 'select' ? 'form-select' : 'form-input'}"` +
+                    (f.required ? ' required' : '') + (f.maxlength ? ` maxlength="${Number(f.maxlength)}"` : '');
+                const control = f.type === 'select' ?
+                    `<select ${attrs}>${f.options.map(([v, l]) => `<option value="${esc(v)}" ${v === f.value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>` :
+                    f.type === 'textarea' ?
+                    `<textarea ${attrs} rows="3">${esc(f.value || '')}</textarea>` :
+                    `<input ${attrs} type="${esc(f.type || 'text')}" value="${esc(f.value || '')}" autocomplete="${esc(f.autocomplete || 'off')}" />`;
+                return `<div class="form-group"><label class="form-label" for="cwf-${esc(f.name)}">${esc(f.label)}</label>${control}` +
+                    (f.help ? `<div class="cw-form-help">${esc(f.help)}</div>` : '') + '</div>';
+            }).join('')}
+            <div class="cw-form-error" role="alert" hidden></div>
+            <div class="cw-form-actions">
+              <button type="button" class="btn btn-secondary" data-cancel>Cancel</button>
+              <button type="submit" class="btn btn-primary">${esc(submit)}</button>
+            </div></form>`;
+        document.body.appendChild(dlg);
+
+        const form = dlg.querySelector('form');
+        const error = dlg.querySelector('.cw-form-error');
+        const btn = dlg.querySelector('[type=submit]');
+        let busy = false;
+        // Remove right away: browsers may delay the dialog's own close event.
+        const done = () => { if (dlg.open) dlg.close(); dlg.remove(); };
+        const fail = msg => { error.textContent = msg; error.hidden = false; };
+
+        dlg.querySelector('[data-cancel]').addEventListener('click', () => { if (!busy) done(); });
+        dlg.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+        dlg.addEventListener('close', done);
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (busy) return;
+            const values = {};
+            for (const f of fields) {
+                const el = form.elements[f.name];
+                // Passwords are never trimmed: a space may be part of them.
+                values[f.name] = f.type === 'password' ? el.value : el.value.trim();
+                if (f.required && !values[f.name]) {
+                    el.focus();
+                    return fail(f.label + ' is required.');
+                }
+            }
+            busy = true;
+            btn.disabled = true;
+            error.hidden = true;
+            try {
+                const json = await onSubmit(values);
+                if (json === null) return; // session expired, redirecting
+                if (!json.success) {
+                    const first = json.errors && Object.values(json.errors)[0];
+                    return fail((first && first[0]) || json.message || 'The change was not saved.');
+                }
+                done();
+                Utils.showToast(json.message || 'Saved.', 'success');
+                if (onDone) onDone(json);
+            } catch (err) {
+                console.error('[CwForm]', err);
+                fail('Could not reach the server. Nothing was saved.');
+            } finally {
+                busy = false;
+                btn.disabled = false;
+            }
+        });
+        dlg.showModal();
+        return dlg;
+    },
+
+    changePassword() {
+        const pw = (name, label, autocomplete) => ({ name, label, type: 'password', required: true, maxlength: 200, autocomplete });
+        return this.open({
+            title: 'Change my password',
+            submit: 'Change password',
+            fields: [
+                pw('current_password', 'Current password', 'current-password'),
+                pw('password', 'New password', 'new-password'),
+                pw('password_confirmation', 'New password again', 'new-password'),
+            ],
+            onSubmit: v => Api.put('/api/profile/password', v),
+        });
+    },
 };
-
-function getPhotoUrl(issue) {
-    const key = (issue || '').toLowerCase().replace(/\s+/g, '-');
-    const map = {
-        'damaged-road': PHOTO_URLS['damaged-road'],
-        'illegal-dumping': PHOTO_URLS['illegal-dumping'],
-        'damaged-sidewalk': PHOTO_URLS['damaged-sidewalk'],
-        'blocked-drainage': PHOTO_URLS['blocked-drainage'],
-        'overgrown-vegetation': PHOTO_URLS['overgrown'],
-        'broken-streetlight': PHOTO_URLS['streetlight'],
-        'soil-erosion': PHOTO_URLS['soil-erosion'],
-        'blocked-canal': PHOTO_URLS['blocked-drainage'],
-        'road-sign-damage': PHOTO_URLS['road-sign'],
-        'damaged-bridge': PHOTO_URLS['broken-bridge'],
-    };
-    return map[key] || PHOTO_URLS['damaged-road'];
-}
-
-// Full-size version for detail pages (larger images)
-function getPhotoUrlLarge(issue) {
-    const key = (issue || '').toLowerCase().replace(/\s+/g, '-');
-    const map = {
-        'damaged-road': 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=500&fit=crop&q=85',
-        'illegal-dumping': 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=800&h=500&fit=crop&q=85',
-        'damaged-sidewalk': 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=500&fit=crop&q=85',
-        'blocked-drainage': 'https://images.unsplash.com/photo-1590845947670-c009801ffa74?w=800&h=500&fit=crop&q=85',
-        'overgrown-vegetation': 'https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=800&h=500&fit=crop&q=85',
-        'broken-streetlight': 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&h=500&fit=crop&q=85',
-        'soil-erosion': 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=800&h=500&fit=crop&q=85',
-        'blocked-canal': 'https://images.unsplash.com/photo-1590845947670-c009801ffa74?w=800&h=500&fit=crop&q=85',
-        'road-sign-damage': 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=500&fit=crop&q=85',
-        'damaged-bridge': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=500&fit=crop&q=85',
-    };
-    return map[key] || 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=500&fit=crop&q=85';
-}
-
 
 // ============================================================
 // CwChartTheme — dark-mode colours for Chart.js

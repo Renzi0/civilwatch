@@ -111,7 +111,6 @@
                         <option value="">All Categories</option>
                         <option value="Infrastructure">Infrastructure</option>
                         <option value="Environment">Environmental</option>
-                        <option value="Others">Others</option>
                     </select>
                     <select class="filter-select" id="brgyFilter">
                         <option value="">All Barangays</option>
@@ -192,6 +191,7 @@
     <script>
         // Stops data loading below when not signed in (requireAuth redirects)
         const isAuthed = requireAuth();
+        let duplicates = {}; // report id → similar unfinished reports nearby
 
         // ── State ────────────────────────────────────────────────────────────
         let allReports = []; // full list from API
@@ -229,17 +229,10 @@
                 const name = citizen.fullName || citizen.full_name || '—';
                 const phone = citizen.phoneNumber || citizen.phone || '—';
                 const date = (r.submittedAt || r.created_at) ?
-                    new Date(r.submittedAt || r.created_at).toLocaleDateString('en-PH', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                    }) :
+                    Utils.shortDate(new Date(r.submittedAt || r.created_at)) :
                     '—';
                 const time = (r.submittedAt || r.created_at) ?
-                    new Date(r.submittedAt || r.created_at).toLocaleTimeString('en-PH', {
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    }) :
+                    Utils.shortTime(new Date(r.submittedAt || r.created_at)) :
                     '';
                 const photo = r.imageUrl || r.photo_url;
                 const photoCell = photo ?
@@ -255,7 +248,7 @@
 
                 return `
                 <tr data-report-id="${Utils.esc(r.id)}">
-                  <td><span class="ref-id">${Utils.esc(r.referenceNumber || r.reference_number || '—')}</span></td>
+                  <td><span class="ref-id">${Utils.esc(r.referenceNumber || r.reference_number || '—')}</span>${duplicates[r.id] ? `<br><span class="badge badge-duplicate" title="Unfinished reports of the same concern within 100 m"><span class="material-symbols-outlined">content_copy</span>${Number(duplicates[r.id])} similar nearby</span>` : ''}</td>
                   <td>${photoCell}</td>
                   <td>
                     <div class="table-issue">
@@ -303,9 +296,10 @@
             let html = `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
                           <span class="material-symbols-outlined">chevron_left</span>
                         </button>`;
-            for (let i = 1; i <= total; i++) {
+            Utils.pageNumbers(currentPage, total).forEach(i => {
+                if (!i) { html += '<span class="page-gap">…</span>'; return; }
                 html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
-            }
+            });
             html += `<button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === total ? 'disabled' : ''}>
                        <span class="material-symbols-outlined">chevron_right</span>
                      </button>`;
@@ -382,19 +376,12 @@
 
             try {
                 // Fetch Submitted + Pending Validation statuses in parallel
-                const [subRes, pendRes] = await Promise.all([
-                    Api.get('/api/admin/citizen-reports', {
-                        status: 'Submitted',
-                        limit: 200
-                    }),
-                    Api.get('/api/admin/citizen-reports', {
-                        status: 'Pending Validation',
-                        limit: 200
-                    }),
+                // A failure here must not hide the pending reports themselves.
+                const dupRequest = Api.get('/api/admin/citizen-reports/duplicates').catch(() => null);
+                const [submitted, pending] = await Promise.all([
+                    Utils.fetchAllReports({ status: 'Submitted' }),
+                    Utils.fetchAllReports({ status: 'Pending Validation' }),
                 ]);
-
-                const submitted = (subRes && subRes.data && subRes.data.data) ? subRes.data.data : [];
-                const pending = (pendRes && pendRes.data && pendRes.data.data) ? pendRes.data.data : [];
 
                 // Merge, de-duplicate by id, sort newest first
                 const seen = new Set();
@@ -406,6 +393,8 @@
                     })
                     .sort((a, b) => new Date(b.submittedAt || b.created_at) - new Date(a.submittedAt || a.created_at));
 
+                const dup = await dupRequest;
+                duplicates = (dup && dup.success && dup.data) || {};
                 updateStat(allReports.length);
                 // Re-apply the active search / filters and keep the current page
                 const prevPage = currentPage;

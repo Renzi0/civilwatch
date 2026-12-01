@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -46,6 +47,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($request->password, $user->getAuthPassword())) {
             RateLimiter::hit($limitKey, 900);
+            AuditLog::record('failed', 'Failed sign-in for ' . $request->email, name: $user?->name ?? 'Unknown');
 
             return response()->json([
                 'success' => false,
@@ -65,6 +67,7 @@ class AuthController extends Controller
 
         // Step 6 — Update last login timestamp
         $user->update(['last_login_at' => now()]);
+        AuditLog::record('login', 'Signed in', $user);
 
         // Step 7 — Create an API token for this user
         // 'auth_token' is just a label for the token
@@ -96,6 +99,8 @@ class AuthController extends Controller
      */
     public function logout(Request $request): JsonResponse
     {
+        AuditLog::record('logout', 'Signed out');
+
         // Delete the token that was used to make this request
         $request->user()->currentAccessToken()->delete();
 

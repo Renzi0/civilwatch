@@ -11,6 +11,9 @@ class PrivateMapScreen extends StatelessWidget {
   final Map<String, dynamic> reportData;
   const PrivateMapScreen({super.key, required this.reportData});
 
+  /// Only a view of the city, never the position of a report.
+  static const LatLng _digosCity = LatLng(6.7498, 125.3572);
+
   IncidentReport? _getReport() {
     final id = reportData['reportId'] as String?;
     if (id != null) return AppState().getById(id);
@@ -28,7 +31,7 @@ class PrivateMapScreen extends StatelessWidget {
 
     final pinColor = context.c.statusColor(report.status);
     final pinIcon = AppHelpers.getIssueIcon(report.issue);
-    final reportLatLng = LatLng(report.latitude, report.longitude);
+    final location = report.location;
 
     return Scaffold(
       backgroundColor: context.c.background,
@@ -120,11 +123,25 @@ class PrivateMapScreen extends StatelessWidget {
             ),
 
          
+          if (location == null)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              color: context.c.statusPendingBg,
+              child: Text(
+                'The exact location was not provided. The map shows Digos City.',
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  color: context.c.textPrimary,
+                ),
+              ),
+            ),
+
           Expanded(
             child: FlutterMap(
               options: MapOptions(
-                initialCenter: reportLatLng,
-                initialZoom: 15.5,
+                initialCenter: location ?? _digosCity,
+                initialZoom: location == null ? 12.5 : 15.5,
                 interactionOptions: const InteractionOptions(
                   flags: InteractiveFlag.all,
                 ),
@@ -136,12 +153,15 @@ class PrivateMapScreen extends StatelessWidget {
                   userAgentPackageName: 'com.civilwatch.app',
                   maxZoom: 19,
                 ),
-                MarkerLayer(
+                if (location != null)
+                  MarkerLayer(
                   markers: [
                     Marker(
-                      point: reportLatLng,
-                      width: 60,
-                      height: 70,
+                      point: location,
+                      width: 160,
+                      height: 90,
+                      // The tip of the pin, not its middle, marks the spot.
+                      alignment: Alignment.topCenter,
                       child: GestureDetector(
                         onTap: report.isResolved
                             ? () => showDialog(
@@ -151,7 +171,7 @@ class PrivateMapScreen extends StatelessWidget {
                                 )
                             : null,
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             // Popup bubble
                             Container(
@@ -172,6 +192,8 @@ class PrivateMapScreen extends StatelessWidget {
                               ),
                               child: Text(
                                 report.issue,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.inter(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
@@ -261,8 +283,10 @@ class PrivateMapScreen extends StatelessWidget {
                 _InfoRow(
                   icon: Icons.my_location_rounded,
                   label: 'Coordinates',
-                  subtitle:
-                      '${report.latitude.toStringAsFixed(4)}, ${report.longitude.toStringAsFixed(4)}',
+                  subtitle: location == null
+                      ? 'Not provided'
+                      : '${location.latitude.toStringAsFixed(4)}, '
+                          '${location.longitude.toStringAsFixed(4)}',
                 ),
                 Divider(
                   height: 1,
@@ -631,7 +655,7 @@ class _BeforeAfterDialog extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'Barangay ${report.barangay}, Digos City',
+              report.place,
               style: GoogleFonts.inter(
                 fontSize: 11,
                 color: context.c.textSecondary,

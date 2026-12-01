@@ -516,9 +516,6 @@ class _MiniMapCard extends StatelessWidget {
                       _LegendItem(
                           color: AppColors.environment,
                           label: 'Environment'),
-                      const SizedBox(height: 3),
-                      _LegendItem(
-                          color: AppColors.statusPending, label: 'Others'),
                     ],
                   ),
                 ),

@@ -183,6 +183,7 @@
   border-top: 1px solid var(--gray-200);
   background: var(--white);
 }
+@media (max-width: 720px) { .table-footer { flex-wrap: wrap; gap: 10px; } .table-footer > div { flex-wrap: wrap; } }
 
 .table-showing {
   font-size: var(--font-size-sm);
@@ -191,9 +192,12 @@
 
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
+
+.page-gap { padding: 0 4px; color: var(--gray-500); }
 
 .page-btn {
   width: 32px;

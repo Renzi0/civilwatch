@@ -251,11 +251,13 @@ class _TrackReportBody extends StatelessWidget {
                 // Incident Location (top-right, fixed height matching timeline)
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      AppRoutes.privateMap,
-                      arguments: {'reportId': report.id},
-                    ),
+                    onTap: report.location == null
+                        ? null
+                        : () => Navigator.pushNamed(
+                              context,
+                              AppRoutes.privateMap,
+                              arguments: {'reportId': report.id},
+                            ),
                     child: Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
@@ -278,21 +280,22 @@ class _TrackReportBody extends StatelessWidget {
                           // Fixed-height map — tall enough to match timeline
                           SizedBox(
                             height: 260,
-                            child: _RealMiniMap(
-                              lat: report.latitude,
-                              lng: report.longitude,
-                            ),
+                            child: switch (report.location) {
+                              final location? => _RealMiniMap(point: location),
+                              null => const _NoLocation(),
+                            },
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Barangay ${report.barangay}, Digos City',
+                            report.place,
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               color: context.c.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Row(
+                          if (report.location != null)
+                            Row(
                             children: [
                               Icon(
                                 Icons.map_rounded,
@@ -564,32 +567,34 @@ class _TrackReportBody extends StatelessWidget {
             const SizedBox(height: 16),
 
             // ── View on Map button ────────────────────────────────────
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton.icon(
-                onPressed: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.privateMap,
-                  arguments: {'reportId': report.id},
-                ),
-                icon: const Icon(Icons.map_rounded, size: 20),
-                label: const Text('View on Map'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.navy,
-                  foregroundColor: AppColors.onAccent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+            if (report.location != null) ...[
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.pushNamed(
+                    context,
+                    AppRoutes.privateMap,
+                    arguments: {'reportId': report.id},
                   ),
-                  elevation: 0,
-                  textStyle: GoogleFonts.inter(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                  icon: const Icon(Icons.map_rounded, size: 20),
+                  label: const Text('View on Map'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.navy,
+                    foregroundColor: AppColors.onAccent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    elevation: 0,
+                    textStyle: GoogleFonts.inter(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
+            ],
 
             // ── Back to My Reports ────────────────────────────────────
             if (!isReadOnly)
@@ -772,14 +777,48 @@ class _VerticalTimeline extends StatelessWidget {
   }
 }
 
-class _RealMiniMap extends StatelessWidget {
-  final double lat;
-  final double lng;
-  const _RealMiniMap({required this.lat, required this.lng});
+/// Shown instead of the mini map when the report has no coordinates.
+class _NoLocation extends StatelessWidget {
+  const _NoLocation();
 
   @override
   Widget build(BuildContext context) {
-    final point = LatLng(lat, lng);
+    return Container(
+      alignment: Alignment.center,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: context.c.background,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.location_off_rounded,
+            size: 28,
+            color: context.c.textSecondary,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Exact location not provided',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.inter(
+              fontSize: 11,
+              color: context.c.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RealMiniMap extends StatelessWidget {
+  final LatLng point;
+  const _RealMiniMap({required this.point});
+
+  @override
+  Widget build(BuildContext context) {
     final map = FlutterMap(
       options: MapOptions(
         initialCenter: point,
@@ -897,7 +936,7 @@ class _BeforeAfterPhotos extends StatelessWidget {
                           const SizedBox(width: 2),
                           Flexible(
                             child: Text(
-                              'Barangay ${report.barangay}, Digos City',
+                              report.place,
                               style: GoogleFonts.inter(
                                 fontSize: 11,
                                 color: context.c.textSecondary,

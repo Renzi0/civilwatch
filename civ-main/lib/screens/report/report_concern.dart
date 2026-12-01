@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/utils/helpers.dart';
+import '../../services/concern_service.dart';
 import '../../widgets/navigation/app_bar.dart';
 import '_report_stepper.dart';
 
@@ -73,10 +74,39 @@ class ReportConcernScreen extends StatefulWidget {
 class _ReportConcernScreenState extends State<ReportConcernScreen> {
   String? _selected;
 
-  List<_ConcernType> get _concerns =>
-      widget.category == 'Environment'
-          ? _environmentConcerns
-          : _infrastructureConcerns;
+  List<_ConcernType>? _loaded; // null while loading
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final builtIn = widget.category == 'Environment'
+        ? _environmentConcerns
+        : _infrastructureConcerns;
+    final fromServer =
+        await ConcernService.instance.getConcerns(widget.category);
+    if (!mounted) return;
+    setState(() {
+      // Offline or an older server: the built-in list.
+      _loaded = fromServer == null
+          ? builtIn
+          : [
+              for (final c in fromServer)
+                _ConcernType(c.name, _iconFor(c.name, builtIn), c.description),
+            ];
+    });
+  }
+
+  /// Known concerns keep their icon; ones added later get a neutral one.
+  IconData _iconFor(String name, List<_ConcernType> builtIn) {
+    for (final c in builtIn) {
+      if (c.label == name) return c.icon;
+    }
+    return Icons.report_problem_rounded;
+  }
 
   void _next() {
     if (_selected == null) return;
@@ -162,8 +192,15 @@ class _ReportConcernScreenState extends State<ReportConcernScreen> {
                   const SizedBox(height: 24),
 
                   // ── Concern cards ─────────────────────────────────────
-                  ...List.generate(_concerns.length, (i) {
-                    final concern = _concerns[i];
+                  if (_loaded == null)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(32),
+                        child: CircularProgressIndicator(),
+                      ),
+                    ),
+                  ...List.generate(_loaded?.length ?? 0, (i) {
+                    final concern = _loaded![i];
                     final isSelected = _selected == concern.label;
 
                     return Padding(

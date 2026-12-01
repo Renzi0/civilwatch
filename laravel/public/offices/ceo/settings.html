@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/css/navbar.css" />
   <link rel="stylesheet" href="/css/cards.css" />
   <link rel="stylesheet" href="/css/buttons.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
   <link rel="stylesheet" href="/css/responsive.css" />
 </head>
 <body data-page="settings">
@@ -35,11 +36,32 @@
         <h1 class="page-title">Settings</h1>
         <p class="page-subtitle">City Engineering Office account and preferences.</p>
       </div>
-      <div class="card card-padded" style="max-width:560px;">
-        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;padding:60px 20px;gap:14px;color:var(--gray-400);">
-          <span class="material-symbols-outlined" style="font-size:52px;">settings</span>
-          <div style="font-size:16px;font-weight:600;color:var(--gray-600);">Settings coming soon</div>
-          <div style="font-size:13px;text-align:center;">Office-specific settings will be available here in a future update.</div>
+      <div class="os-grid">
+        <div class="card card-padded">
+          <div class="card-header"><span class="card-title">My account</span></div>
+          <table class="os-table">
+          <tr><th scope="row">Name</th><td id="osName">—</td></tr>
+          <tr><th scope="row">Email</th><td id="osEmail">—</td></tr>
+          <tr><th scope="row">Last sign-in</th><td id="osLastLogin">—</td></tr>
+          </table>
+          <div class="os-actions">
+            <button type="button" class="btn btn-secondary" id="osEditName" disabled>Edit name</button>
+            <button type="button" class="btn btn-primary" id="osPassword">Change password</button>
+          </div>
+        </div>
+        <div class="card card-padded">
+          <div class="card-header"><span class="card-title">My office</span></div>
+          <table class="os-table">
+          <tr><th scope="row">Office</th><td id="osOffice">—</td></tr>
+          <tr><th scope="row">Phone</th><td id="osPhone">—</td></tr>
+          <tr><th scope="row">Email</th><td id="osOfficeEmail">—</td></tr>
+          <tr><th scope="row">Address</th><td id="osAddress">—</td></tr>
+          </table>
+          <p class="os-note">Office details are managed by the administrator.</p>
+        </div>
+        <div class="card card-padded">
+          <div class="card-header"><span class="card-title">Appearance</span></div>
+          <label class="os-check"><input type="checkbox" id="osDark" /> Dark mode on this device</label>
         </div>
       </div>
     </main>
@@ -47,5 +69,6 @@
 </div>
 <script src="/js/utils.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/office-settings.js"></script>
 </body>
 </html>

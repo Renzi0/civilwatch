@@ -469,7 +469,7 @@
                                 </div>
                                 <span class="quick-action-label">Notifications</span>
                             </a>
-                            <a href="#" class="quick-action-btn qa-export" onclick="Utils.showToast('Export feature coming soon','info'); return false;">
+                            <a href="#" class="quick-action-btn qa-export" onclick="Utils.download('/api/admin/citizen-reports/export'); return false;">
                                 <div class="quick-action-icon"><span class="material-symbols-outlined">file_download</span></div>
                                 <span class="quick-action-label">Export Reports</span>
                             </a>
@@ -513,16 +513,9 @@
             if (!str) return '—';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                }) +
+            return Utils.shortDate(d) +
                 ' · ' +
-                d.toLocaleTimeString('en-PH', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
+                Utils.shortTime(d);
         }
 
         function relTime(str) {

@@ -35,7 +35,7 @@
     <style>
         .ao-layout {
             display: grid;
-            grid-template-columns: 1fr 280px;
+            grid-template-columns: minmax(0, 1fr) 280px;
             gap: 20px;
             align-items: start;
         }
@@ -1428,6 +1428,10 @@
             color: var(--primary);
             flex-shrink: 0;
         }
+
+        @media (max-width: 1400px) {
+            .ao-layout { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
 </head>
 
@@ -1502,7 +1506,7 @@
                             </select>
                         </div>
 
-                        <div class="card" style="overflow:hidden;">
+                        <div class="card" style="overflow-x:auto;">
                             <div class="ao-table-head">
                                 <div></div>
                                 <div class="ao-th">Report</div>
@@ -1598,7 +1602,7 @@
 
                     <!-- Report summary card -->
                     <div class="af-summary-card">
-                        <img class="af-summary-photo" id="afPhoto" src="" alt="Report photo" />
+                        <img class="af-summary-photo" id="afPhoto" alt="Report photo" />
                         <div class="af-summary-fields">
                             <div class="af-field">
                                 <div class="af-field-label"><span class="material-symbols-outlined">tag</span>Report ID</div>
@@ -1679,7 +1683,7 @@
                                     <div class="af-info-icon tip"><span class="material-symbols-outlined">lightbulb</span></div>
                                     <span class="af-info-title">Tip</span>
                                 </div>
-                                <div class="af-info-body">We automatically suggest the best office based on the issue type and category (Environmental → CENRO; Infrastructure/Others → CEO). You can still change it if needed.</div>
+                                <div class="af-info-body">We automatically suggest the best office based on the issue type and category (Environmental → CENRO; Infrastructure → CEO). You can still change it if needed.</div>
                             </div>
                             <div class="af-info-card">
                                 <div class="af-info-header">
@@ -1871,20 +1875,15 @@
         document.addEventListener('DOMContentLoaded', function() {
             populateBarangays();
             loadStats();
-            loadReports();
-
-            // If navigated from report-details.html with ?id=, auto-open assign form for that report
+            // If navigated from report-details.html with ?id=, auto-open the assign
+            // form for that report, once the list has really loaded.
             var id = Utils.getParam('id');
-            if (id) {
-                setTimeout(function() {
-                    var report = allReports.find(function(r) {
-                        return String(r.id) === id;
-                    });
-                    if (report) {
-                        openAssign(report.id);
-                    }
-                }, 500); // Wait for loadReports to complete
-            }
+            loadReports().then(function() {
+                var report = id && allReports.find(function(r) {
+                    return String(r.id) === id;
+                });
+                if (report) openAssign(report.id);
+            });
         });
 
         function populateBarangays() {
@@ -1902,15 +1901,8 @@
             if (!str) return '-';
             var d = new Date(str);
             if (isNaN(d)) return str;
-            return d.toLocaleDateString('en-PH', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric'
-                }) +
-                ' at ' + d.toLocaleTimeString('en-PH', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
+            return Utils.shortDate(d) +
+                ' at ' + Utils.shortTime(d);
         }
 
         function normCategory(c) {
@@ -2015,24 +2007,8 @@
             var list = document.getElementById('reportList');
             list.innerHTML = '<div class="ao-empty"><span class="material-symbols-outlined">pending_actions</span>Loading approved reports...</div>';
             // Only APPROVED reports awaiting assignment appear here.
-            Promise.all([
-                Api.get('/api/admin/citizen-reports', {
-                    status: 'Approved',
-                    limit: 200
-                })
-            ]).then(function(results) {
-                var seen = new Set();
-                allReports = [];
-                results.forEach(function(json) {
-                    if (!json || !json.success) return;
-                    var data = (json.data && json.data.data) ? json.data.data : (json.data || []);
-                    data.forEach(function(r) {
-                        if (!seen.has(r.id)) {
-                            seen.add(r.id);
-                            allReports.push(r);
-                        }
-                    });
-                });
+            return Utils.fetchAllReports({ status: 'Approved' }).then(function(rows) {
+                allReports = rows;
                 allReports.sort(function(a, b) {
                     return new Date(b.submittedAt || b.created_at) - new Date(a.submittedAt || a.created_at);
                 });
@@ -2136,9 +2112,10 @@
             var pages = Math.ceil(total / PER_PAGE);
             var html = '<button class="pg-btn" onclick="goPage(' + (currentPage - 1) + ')"' + (currentPage === 1 ? ' disabled' : '') + '>' +
                 '<span class="material-symbols-outlined">chevron_left</span></button>';
-            for (var i = 1; i <= pages; i++) {
+            Utils.pageNumbers(currentPage, pages).forEach(function(i) {
+                if (!i) { html += '<span class="page-gap">…</span>'; return; }
                 html += '<button class="pg-btn' + (i === currentPage ? ' active' : '') + '" onclick="goPage(' + i + ')">' + i + '</button>';
-            }
+            });
             html += '<button class="pg-btn" onclick="goPage(' + (currentPage + 1) + ')"' + (currentPage === pages ? ' disabled' : '') + '>' +
                 '<span class="material-symbols-outlined">chevron_right</span></button>';
             document.getElementById('pgBtns').innerHTML = html;

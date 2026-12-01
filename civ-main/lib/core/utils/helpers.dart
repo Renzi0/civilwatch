@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../constants/app_colors.dart';
-import '../constants/app_strings.dart';
 
 class AppHelpers {
   AppHelpers._();
 
   // ── Date / Time ───────────────────────────────────────────────────────────
+  /// Parses an API timestamp (UTC, ISO-8601) into the phone's local time.
+  /// Without toLocal() every time was shown 8 hours early in the Philippines.
+  static DateTime? parseServerDate(Object? value) =>
+      value is String ? DateTime.tryParse(value)?.toLocal() : null;
+
   static String formatDate(DateTime date) =>
       DateFormat('MMM d, yyyy').format(date);
 
@@ -77,8 +81,6 @@ class AppHelpers {
         return Icons.construction_rounded;
       case 'environment':
         return Icons.eco_rounded;
-      case 'others':
-        return Icons.more_horiz_rounded;
       default:
         return Icons.more_horiz_rounded;
     }

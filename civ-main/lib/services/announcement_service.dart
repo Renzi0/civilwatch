@@ -1,6 +1,7 @@
 import '../core/constants/api_constants.dart';
 import '../core/network/api_client.dart';
 import '../core/utils/dummy_data.dart';
+import '../core/utils/helpers.dart';
 
 /// Fetches city announcements from Laravel.
 /// No auth required — public endpoint.
@@ -28,9 +29,7 @@ class AnnouncementService {
       id: d['id']?.toString() ?? '',
       title: d['title'] as String? ?? '',
       body: d['body'] as String? ?? '',
-      date: d['publishedAt'] != null
-          ? DateTime.tryParse(d['publishedAt'] as String) ?? DateTime.now()
-          : DateTime.now(),
+      date: AppHelpers.parseServerDate(d['publishedAt']) ?? DateTime.now(),
     );
   }
 }

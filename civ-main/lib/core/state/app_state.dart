@@ -342,8 +342,8 @@ class AppState extends ChangeNotifier {
     final description = data['additionalDetails'] as String? ?? data['description'] as String? ?? '';
     final barangay = data['barangay'] as String? ?? 'Unknown Barangay';
     final severity = AppHelpers.normaliseSeverity(data['severity'] as String? ?? 'Medium');
-    final lat = (data['latitude'] as num?)?.toDouble() ?? 6.7498;
-    final lng = (data['longitude'] as num?)?.toDouble() ?? 125.3572;
+    final lat = (data['latitude'] as num?)?.toDouble();
+    final lng = (data['longitude'] as num?)?.toDouble();
 
     return IncidentReport(
       id: 'r-${now.millisecondsSinceEpoch}',

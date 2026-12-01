@@ -199,6 +199,9 @@ const App = {
         this.loadTheme();
         this.loadNotifications();
         this.startNotifPolling();
+        this.initGlobalSearch();
+        this.initIdleLogout();
+        this.loadSettings();
     },
 
     // ── Role helpers ──────────────────────────────────────────
@@ -253,7 +256,7 @@ const App = {
             <span class="material-symbols-outlined">shield</span>
           </div>
           <div class="sidebar-logo-text">
-            <div class="sidebar-logo-title">CIVILWATCH</div>
+            <div class="sidebar-logo-title">${appEsc(this.systemName())}</div>
             <div class="sidebar-logo-subtitle">Digos City</div>
           </div>
         </div>`;
@@ -279,6 +282,7 @@ const App = {
         <a class="nav-item" href="${depth}monitoring.html" data-page="monitoring">
           <span class="material-symbols-outlined">track_changes</span>
           <span class="nav-item-label">Monitoring</span>
+          <span class="nav-badge" id="overdueBadge" title="Overdue reports" hidden></span>
         </a>
         <a class="nav-item" href="${depth}gis-map.html" data-page="gis-map">
           <span class="material-symbols-outlined">map</span>
@@ -291,6 +295,10 @@ const App = {
         <a class="nav-item" href="${depth}resolved-reports.html" data-page="resolved-reports">
           <span class="material-symbols-outlined">task_alt</span>
           <span class="nav-item-label">Resolved Reports</span>
+        </a>
+        <a class="nav-item" href="${depth}announcements.html" data-page="announcements">
+          <span class="material-symbols-outlined">campaign</span>
+          <span class="nav-item-label">Announcements</span>
         </a>
         <a class="nav-item" href="${depth}users.html" data-page="users">
           <span class="material-symbols-outlined">group</span>
@@ -313,6 +321,7 @@ const App = {
         <a class="nav-item" href="${depth}offices/ceo/inprogress.html" data-page="inprogress">
           <span class="material-symbols-outlined">autorenew</span>
           <span class="nav-item-label">Active Reports</span>
+          <span class="nav-badge" id="overdueBadge" title="Overdue reports" hidden></span>
         </a>
         <a class="nav-item" href="${depth}offices/ceo/resolved.html" data-page="resolved">
           <span class="material-symbols-outlined">task_alt</span>
@@ -343,6 +352,7 @@ const App = {
         <a class="nav-item" href="${depth}offices/cenro/inprogress.html" data-page="inprogress">
           <span class="material-symbols-outlined">autorenew</span>
           <span class="nav-item-label">Active Reports</span>
+          <span class="nav-badge" id="overdueBadge" title="Overdue reports" hidden></span>
         </a>
         <a class="nav-item" href="${depth}offices/cenro/resolved.html" data-page="resolved">
           <span class="material-symbols-outlined">task_alt</span>
@@ -392,14 +402,17 @@ const App = {
             sidebar.style.background = 'linear-gradient(180deg, #166534 0%, #14532d 100%)';
         }
 
-        // Update pending badge from API
-        if (role === 'super_admin') {
-            Api.get('/api/analytics/summary').then(json => {
-                if (!json || !json.success) return;
-                const badge = document.getElementById('pendingBadge');
-                if (badge) badge.textContent = json.data.pending_validation || 0;
-            }).catch(() => {});
-        }
+        // Sidebar badges: pending (super admin) and overdue (every role)
+        Api.get('/api/analytics/summary').then(json => {
+            if (!json || !json.success) return;
+            const late = document.getElementById('overdueBadge');
+            if (late) {
+                late.textContent = json.data.overdue || '';
+                late.hidden = !json.data.overdue;
+            }
+            const badge = document.getElementById('pendingBadge');
+            if (badge) badge.textContent = json.data.pending_validation || 0;
+        }).catch(() => {});
     },
 
     // ── Navbar ────────────────────────────────────────────────
@@ -613,6 +626,88 @@ const App = {
         });
     },
 
+    // ── Settings every page needs (Settings page → server) ────
+    cachedSettings() {
+        try { return JSON.parse(localStorage.getItem('cw_settings')) || {}; } catch (e) { return {}; }
+    },
+
+    systemName() {
+        return this.cachedSettings().system_name || 'CIVILWATCH';
+    },
+
+    async loadSettings() {
+        try {
+            const json = await Api.get('/api/settings');
+            if (json && json.success) this.useSettings(json.data);
+        } catch (e) { /* keep the cached copy */ }
+    },
+
+    useSettings(values) {
+        localStorage.setItem('cw_settings', JSON.stringify(values));
+        if (this.getRole() === 'super_admin') {
+            const el = document.querySelector('#sidebar .sidebar-logo-title');
+            if (el) el.textContent = this.systemName();
+        }
+        this.checkIdle();
+    },
+
+    // ── Automatic logout after inactivity ─────────────────────
+    // The last activity is shared by every open tab through localStorage, so
+    // working in one tab keeps the others signed in. It is also checked when
+    // a page opens, so a closed browser counts as inactive.
+    initIdleLogout() {
+        if (!localStorage.getItem('cw_last_active')) this.markActive();
+        this.checkIdle();
+        ['pointerdown', 'keydown', 'scroll', 'mousemove'].forEach(type =>
+            document.addEventListener(type, () => this.markActive(), { passive: true, capture: true }));
+        setInterval(() => this.checkIdle(), 10000);
+    },
+
+    markActive() {
+        if (this.idleOut) return;
+        const now = Date.now();
+        if (now - (this.lastMark || 0) < 5000) return;
+        this.lastMark = now;
+        // Coming back after the limit is not activity: log out first.
+        if (!this.checkIdle()) localStorage.setItem('cw_last_active', String(now));
+    },
+
+    checkIdle() {
+        const minutes = Number(this.cachedSettings().idle_logout_minutes) || 0;
+        const last = Number(localStorage.getItem('cw_last_active')) || 0;
+        if (this.idleOut || !minutes || !last || Date.now() - last <= minutes * 60000) return !!this.idleOut;
+        this.idleOut = true;
+        this.logout();
+        return true;
+    },
+
+    // ── Top-bar search ────────────────────────────────────────
+    // Enter opens the role's report list with ?search=…; that list's own
+    // search box is then filled in and filters as if it had been typed.
+    initGlobalSearch() {
+        const box = document.getElementById('globalSearch');
+        if (!box) return;
+        const pages = {
+            super_admin: '/monitoring.html',
+            ceo: '/offices/ceo/reports.html',
+            cenro: '/offices/cenro/reports.html',
+        };
+        const target = pages[this.getRole()];
+        box.addEventListener('keydown', (e) => {
+            const q = box.value.trim();
+            if (e.key !== 'Enter' || !q || !target) return;
+            window.location.href = target + '?search=' + encodeURIComponent(q);
+        });
+
+        const q = new URLSearchParams(window.location.search).get('search');
+        const listBox = document.getElementById('searchInput');
+        if (q && listBox && window.location.pathname === target) {
+            box.value = q;
+            listBox.value = q;
+            listBox.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    },
+
     // ── Logout ────────────────────────────────────────────────
     logout(e) {
         if (e) e.preventDefault();
@@ -620,7 +715,7 @@ const App = {
         Api.post('/api/logout')
             .catch(() => {})
             .finally(() => {
-                ['cw_token', 'cw_role', 'cw_name', 'cw_title', 'cw_email'].forEach(k => localStorage.removeItem(k));
+                ['cw_token', 'cw_role', 'cw_name', 'cw_title', 'cw_email', 'cw_last_active'].forEach(k => localStorage.removeItem(k));
                 const depth = window.location.pathname.includes('/offices/') ? '../../' : '';
                 window.location.href = depth + 'index.html';
             });

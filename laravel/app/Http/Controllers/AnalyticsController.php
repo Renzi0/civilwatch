@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Citizen;
 use App\Models\CitizenReport;
+use App\Models\Setting;
+use App\Models\User;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -21,6 +25,8 @@ use Illuminate\Support\Facades\DB;
  */
 class AnalyticsController extends Controller
 {
+    private const MAX_DAYS = 366;
+
     // GET /api/analytics/summary
     public function summary(Request $request): JsonResponse
     {
@@ -77,6 +83,42 @@ class AnalyticsController extends Controller
         ]);
     }
 
+    /**
+     * GET /api/analytics/daily — per-day dashboard (super_admin only).
+     *
+     *   ?days=30                        last N days, today included (1–366)
+     *   ?from=YYYY-MM-DD&to=YYYY-MM-DD  explicit range (max 366 days)
+     *
+     * Days are calendar days in config('app.report_timezone').
+     */
+    public function daily(Request $request): JsonResponse
+    {
+        $request->validate([
+            'days' => 'nullable|integer|between:1,' . self::MAX_DAYS,
+            'from' => 'nullable|date_format:Y-m-d',
+            'to'   => 'nullable|date_format:Y-m-d',
+        ]);
+
+        $tz    = $this->tz();
+        $today = CarbonImmutable::now($tz)->startOfDay();
+        $day   = fn (string $key) => CarbonImmutable::createFromFormat('!Y-m-d', $request->input($key), $tz);
+
+        $to   = $request->filled('to') ? $day('to')->min($today) : $today;
+        $from = $request->filled('from')
+            ? $day('from')
+            : $to->subDays((int) ($request->input('days') ?: 30) - 1);
+
+        if ($from > $to) {
+            return $this->invalid('The start date must be on or before the end date, and not in the future.');
+        }
+        $length = (int) round($from->diffInDays($to)) + 1;
+        if ($length > self::MAX_DAYS) {
+            return $this->invalid('Choose a range of at most ' . self::MAX_DAYS . ' days.');
+        }
+
+        return $this->ok($this->dailyData($request, $from, $to, $today));
+    }
+
     // ── Builders ────────────────────────────────────────────────────────
 
     private function summaryData(Request $request): array
@@ -93,7 +135,22 @@ class AnalyticsController extends Controller
             'in_progress'        => $c['in_progress'],
             'resolved'           => $c['resolved'],
             'rejected'           => $c['rejected'],
+            'overdue'            => $this->overdueCount($request),
         ];
+    }
+
+    private function overdueCount(Request $request): int
+    {
+        $targets = Setting::targetDays();
+
+        return $this->scoped($request)
+            ->whereIn('status', CitizenReport::OFFICE_OPEN_STATUSES)
+            ->whereNotNull('assigned_at')
+            // Nothing assigned within the shortest target can be overdue yet.
+            ->where('assigned_at', '<', now()->subDays(min($targets)))
+            ->get(['id', 'status', 'priority', 'assigned_at'])
+            ->filter(fn ($r) => $r->overdueDays($targets) > 0)
+            ->count();
     }
 
     private function statusData(Request $request): array
@@ -118,7 +175,7 @@ class AnalyticsController extends Controller
 
         $labels = [];
         $data   = [];
-        foreach (['Infrastructure', 'Environment', 'Others'] as $c) {
+        foreach (CitizenReport::CATEGORIES as $c) {
             $n = (int) ($rows[$c] ?? 0);
             if ($n > 0) {
                 $labels[] = $c;
@@ -145,12 +202,122 @@ class AnalyticsController extends Controller
         ];
     }
 
+    private function dailyData(Request $request, CarbonImmutable $from, CarbonImmutable $to, CarbonImmutable $today): array
+    {
+        $days = [];
+        for ($d = $from; $d <= $to; $d = $d->addDay()) {
+            $days[$d->format('Y-m-d')] = ['concerns' => [], 'new_citizens' => 0];
+        }
+
+        // One light query for the range (two columns, no models); the day is
+        // worked out in PHP because SQLite and MySQL disagree on timezones.
+        $overall = [];
+        foreach ($this->inRange($this->scoped($request), $from, $to)->toBase()->get(['concern', 'created_at']) as $row) {
+            $key     = $this->localDay($row->created_at);
+            $concern = trim((string) $row->concern) ?: 'Unspecified';
+            $days[$key]['concerns'][$concern] = ($days[$key]['concerns'][$concern] ?? 0) + 1;
+            $overall[$concern] = ($overall[$concern] ?? 0) + 1;
+        }
+        foreach ($this->inRange(Citizen::query(), $from, $to)->toBase()->pluck('created_at') as $createdAt) {
+            $days[$this->localDay($createdAt)]['new_citizens']++;
+        }
+
+        $rows    = [];
+        $busiest = null;
+        foreach ($days as $date => $info) {
+            $breakdown = $this->ranked($info['concerns']);
+            $row = [
+                'date'          => $date,
+                'total'         => array_sum($info['concerns']),
+                // Every concern that shares the day's highest count, so a tie
+                // is shown as a tie instead of picking one arbitrarily.
+                'most_frequent' => $this->leaders($breakdown),
+                'breakdown'     => $breakdown,
+                'new_citizens'  => $info['new_citizens'],
+            ];
+            $rows[] = $row;
+            if ($row['total'] > 0 && ($busiest === null || $row['total'] > $busiest['total'])) {
+                $busiest = ['date' => $date, 'total' => $row['total']];
+            }
+        }
+
+        $inRange  = array_sum(array_column($rows, 'total'));
+        $ranked   = $this->ranked($overall);
+        $citizens = Citizen::count();
+        $staff    = User::count();
+
+        return [
+            'range'  => [
+                'from'     => $from->format('Y-m-d'),
+                'to'       => $to->format('Y-m-d'),
+                'days'     => count($rows),
+                'timezone' => $this->tz(),
+            ],
+            'totals' => [
+                'reports'           => $this->scoped($request)->count(),
+                'reports_in_range'  => $inRange,
+                'reports_today'     => $this->inRange($this->scoped($request), $today, $today)->count(),
+                'reports_yesterday' => $this->inRange($this->scoped($request), $today->subDay(), $today->subDay())->count(),
+                'average_per_day'   => round($inRange / count($rows), 1),
+                'users'             => $citizens + $staff,
+                'citizens'          => $citizens,
+                'active_citizens'   => Citizen::where('is_active', true)->count(),
+                'staff'             => $staff,
+                'new_citizens_in_range' => array_sum(array_column($rows, 'new_citizens')),
+            ],
+            'busiest_day'   => $busiest,
+            'most_frequent' => $this->leaders($ranked),
+            'top_concerns'  => array_slice($ranked, 0, 10),
+            'days'          => $rows,
+        ];
+    }
+
+    /**
+     * Limit a query to whole local days. Bounds are converted to UTC first:
+     * the query builder formats dates as-is, without converting the timezone.
+     */
+    private function inRange(Builder $query, CarbonImmutable $from, CarbonImmutable $to): Builder
+    {
+        return $query
+            ->where('created_at', '>=', $from->utc())
+            ->where('created_at', '<', $to->addDay()->utc());
+    }
+
+    /** Local calendar day of a raw UTC database timestamp. */
+    private function localDay(string $utc): string
+    {
+        return CarbonImmutable::parse($utc, 'UTC')->setTimezone($this->tz())->format('Y-m-d');
+    }
+
+    /** [concern => n] → [{concern, count}], highest first, then A–Z. */
+    private function ranked(array $counts): array
+    {
+        uksort($counts, fn ($a, $b) => [$counts[$b], (string) $a] <=> [$counts[$a], (string) $b]);
+
+        return array_map(
+            fn ($concern, $count) => ['concern' => (string) $concern, 'count' => $count],
+            array_keys($counts),
+            array_values($counts),
+        );
+    }
+
+    /** The entries of a ranked list that share the highest count. */
+    private function leaders(array $ranked): array
+    {
+        return array_values(array_filter($ranked, fn ($r) => $r['count'] === $ranked[0]['count']));
+    }
+
+    private function tz(): string
+    {
+        return config('app.report_timezone', 'Asia/Manila');
+    }
+
     private function weeklyData(Request $request): array
     {
         $weeks   = 5;
         $buckets = [];
         for ($i = $weeks - 1; $i >= 0; $i--) {
-            $start = now()->startOfWeek()->subWeeks($i);
+            $start = now($this->tz())->startOfWeek()->subWeeks($i);
             $buckets[] = [$start, (clone $start)->endOfWeek()];
         }
 
@@ -167,7 +334,7 @@ class AnalyticsController extends Controller
         $months  = 6;
         $buckets = [];
         for ($i = $months - 1; $i >= 0; $i--) {
-            $start = now()->startOfMonth()->subMonths($i);
+            $start = now($this->tz())->startOfMonth()->subMonths($i);
             $buckets[] = [$start, (clone $start)->endOfMonth()];
         }
 
@@ -193,7 +360,8 @@ class AnalyticsController extends Controller
         $to   = $buckets[count($buckets) - 1][1];
 
         $stamps = $this->scoped($request)
-            ->whereBetween('created_at', [$from, $to])
+            // UTC bounds: the buckets are local (Philippine) weeks / months.
+            ->whereBetween('created_at', [$from->copy()->utc(), $to->copy()->utc()])
             ->pluck('created_at');
 
         $counts = array_fill(0, count($buckets), 0);
@@ -219,6 +387,11 @@ class AnalyticsController extends Controller
     private function scoped(Request $request): Builder
     {
         return CitizenReport::query()->visibleTo($request->user());
+    }
+
+    private function invalid(string $message): JsonResponse
+    {
+        return response()->json(['success' => false, 'message' => $message], 422);
     }
 
     private function ok(array $data): JsonResponse

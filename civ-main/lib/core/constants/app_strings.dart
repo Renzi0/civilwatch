@@ -166,7 +166,6 @@ class AppStrings {
   static const String myLocation = 'My Location';
   static const String infrastructure = 'Infrastructure';
   static const String environment = 'Environment';
-  static const String others = 'Others';
   static const String filters = 'Filters';
   static const String recentReports = 'Recent Reports';
   static const String showingVisibleReports = 'Showing visible reports only';

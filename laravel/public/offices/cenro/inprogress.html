@@ -37,7 +37,7 @@
 
         .active-stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 16px;
             margin-bottom: 24px;
         }
@@ -369,6 +369,12 @@
         [data-theme="dark"] .report-list-title {
             color: var(--gray-900);
         }
+        @media (max-width: 720px) {
+            .active-layout { grid-template-columns: minmax(0, 1fr); }
+            .report-list-item { flex-wrap: wrap; }
+            .report-list-item .report-list-body { flex: 1 1 100%; order: 1; }
+            .report-list-item .report-list-right { order: 2; }
+        }
     </style>
 </head>
 
@@ -526,7 +532,7 @@
             list.innerHTML = filtered.map(r => `
     <div class="report-list-item" onclick="location.href=${Utils.jsArg('report-details.html?ref=' + encodeURIComponent(r.ref))}">
       <img class="report-list-thumb"
-           src="${Utils.safeUrl(r.imageUrl || getPhotoUrl(r.photo || r.issue))}"
+           src="${Utils.photoSrc(r.imageUrl)}"
            onerror="this.style.background='var(--gray-200)';this.removeAttribute('src')"
            alt="${Utils.esc(r.issue)}" />
       <div class="report-list-body">
@@ -546,6 +552,7 @@
       </div>
       <div class="report-list-right">
         ${statusPillMap[r.status] || ''}
+        ${Utils.overdueBadge(r.overdueDays) || `<span style="font-size:11px;color:var(--gray-500)">${Utils.esc(Utils.dueText(r))}</span>`}
         <div class="report-list-started">
           Started<strong>${Utils.esc(r.dateAssigned || r.date)}</strong>
         </div>

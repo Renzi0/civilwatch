@@ -512,11 +512,6 @@ ol {
     border-color: rgba(239, 68, 68, 0.3);
 }
 
-[data-theme="dark"] .badge-others {
-    background: rgba(129, 140, 248, 0.15);
-    color: #A5B4FC;
-    border-color: rgba(129, 140, 248, 0.3);
-}
 
 [data-theme="dark"] .badge-submitted {
     background: var(--gray-100);
